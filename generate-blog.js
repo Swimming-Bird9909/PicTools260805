@@ -147,7 +147,7 @@ const ARTICLES = [
       </ul>
 
       <h2>Get started</h2>
-      <p>Convert your images to any format with our <a href="../index.html">free image tools</a>. One click to switch between JPG, PNG, and WEBP.</p>
+      <p>Convert your images to any format with our <a href="/">free image tools</a>. One click to switch between JPG, PNG, and WEBP.</p>
     `,
   },
 ];
@@ -187,14 +187,14 @@ ARTICLES.forEach(article => {
 <header class="header">
   <div class="container">
     <nav class="nav">
-      <a href="../index.html" class="logo"><span class="logo-icon">IF</span><span>ImageFitly</span></a>
+      <a href="/" class="logo"><span class="logo-icon">IF</span><span>ImageFitly</span></a>
       <button class="mobile-toggle" aria-label="Menu">☰</button>
       <ul class="nav-links">
-        <li><a href="../index.html">Home</a></li>
-        <li><a href="../index.html#tools">All Tools</a></li>
-        <li><a href="index.html">Blog</a></li>
+        <li><a href="/">Home</a></li>
+        <li><a href="/#tools">All Tools</a></li>
+        <li><a href="/blog/">Blog</a></li>
         <li><a href="../about.html">About</a></li>
-        <li><a href="../index.html#start" class="nav-cta">Get Started</a></li>
+        <li><a href="/#start" class="nav-cta">Get Started</a></li>
       </ul>
     </nav>
   </div>
@@ -218,7 +218,7 @@ ARTICLES.forEach(article => {
   <div class="container">
     <div class="footer-bottom">
       <span>© 2026 ImageFitly. All rights reserved.</span>
-      <span><a href="../index.html" style="color: #94a3b8;">Home</a> · <a href="../privacy.html" style="color: #94a3b8;">Privacy</a></span>
+      <span><a href="/" style="color: #94a3b8;">Home</a> · <a href="../privacy.html" style="color: #94a3b8;">Privacy</a></span>
     </div>
   </div>
 </footer>

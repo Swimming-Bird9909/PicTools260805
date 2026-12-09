@@ -576,17 +576,17 @@ function renderPage(tool) {
 <header class="header">
   <div class="container">
     <nav class="nav">
-      <a href="../index.html" class="logo">
+      <a href="/" class="logo">
         <span class="logo-icon">IF</span>
         <span>ImageFitly</span>
       </a>
       <button class="mobile-toggle" aria-label="Menu">☰</button>
       <ul class="nav-links">
-        <li><a href="../index.html" data-zh="首页">Home</a></li>
-        <li><a href="../index.html#tools" data-zh="全部工具">All Tools</a></li>
-        <li><a href="../blog/index.html" data-zh="博客">Blog</a></li>
+        <li><a href="/" data-zh="首页">Home</a></li>
+        <li><a href="/#tools" data-zh="全部工具">All Tools</a></li>
+        <li><a href="/blog/" data-zh="博客">Blog</a></li>
         <li><a href="../about.html" data-zh="关于">About</a></li>
-        <li><a href="../index.html#start" class="nav-cta" data-zh="立即开始">Get Started</a></li>
+        <li><a href="/#start" class="nav-cta" data-zh="立即开始">Get Started</a></li>
       </ul>
       <div class="lang-switch" role="group" aria-label="Language">
         <button class="lang-btn" data-lang="en">EN</button>
@@ -614,9 +614,9 @@ function renderPage(tool) {
     <div class="app-card">
       <div class="dropzone" id="dropzone">
         <span class="dropzone-icon">📤</span>
-        <h3 data-zh="将图片拖拽到此处">Drop your image here</h3>
-        <p data-zh="或点击选择文件 — 支持 JPG、PNG、WEBP，最大 20MB">or click to browse — JPG, PNG, WEBP up to 20MB</p>
-        <input type="file" id="fileInput" accept="image/*" />
+        <h3 id="uploadTitle" data-zh="将图片拖拽到此处">Drop your image here</h3>
+        <p id="uploadInstructions" data-zh="或点击选择文件 — 支持 JPG、PNG、WEBP，最大 20MB">or click to browse — JPG, PNG, WEBP up to 20MB</p>
+        <input type="file" id="fileInput" accept="image/*" aria-labelledby="uploadTitle" aria-describedby="uploadInstructions" />
       </div>
 
       <div class="editor" id="editor">

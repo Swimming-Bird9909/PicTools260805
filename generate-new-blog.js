@@ -44,14 +44,14 @@ const FAVICON = `<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,
 const NAV = `  <header class="header">
     <div class="container">
       <nav class="nav">
-        <a href="../index.html" class="logo"><span class="logo-icon">IF</span><span>ImageFitly</span></a>
+        <a href="/" class="logo"><span class="logo-icon">IF</span><span>ImageFitly</span></a>
         <button class="mobile-toggle" aria-label="Menu">☰</button>
         <ul class="nav-links">
-          <li><a href="../index.html" data-zh="首页">Home</a></li>
-          <li><a href="../index.html#tools" data-zh="全部工具">All Tools</a></li>
-          <li><a href="index.html" data-zh="博客">Blog</a></li>
+          <li><a href="/" data-zh="首页">Home</a></li>
+          <li><a href="/#tools" data-zh="全部工具">All Tools</a></li>
+          <li><a href="/blog/" data-zh="博客">Blog</a></li>
           <li><a href="../about.html" data-zh="关于">About</a></li>
-          <li><a href="../index.html#start" class="nav-cta" data-zh="立即开始">Get Started</a></li>
+          <li><a href="/#start" class="nav-cta" data-zh="立即开始">Get Started</a></li>
         </ul>
         <div class="lang-switch" role="group" aria-label="Language">
           <button class="lang-btn" data-lang="en">EN</button>
@@ -65,7 +65,7 @@ const FOOTER = `  <footer class="footer">
     <div class="container">
       <div class="footer-bottom">
         <span data-zh="© 2026 ImageFitly. 版权所有。">© 2026 ImageFitly. All rights reserved.</span>
-        <span><a href="../index.html" style="color: #94a3b8;" data-zh="首页">Home</a> · <a href="../privacy.html" style="color: #94a3b8;" data-zh="隐私政策">Privacy</a></span>
+        <span><a href="/" style="color: #94a3b8;" data-zh="首页">Home</a> · <a href="../privacy.html" style="color: #94a3b8;" data-zh="隐私政策">Privacy</a></span>
       </div>
     </div>
   </footer>`;
@@ -345,8 +345,8 @@ const articles = [
         ['Lazy-load images below the fold.', '对首屏以下的图片使用懒加载。']
       ]),
       h2('Compress images for free', '免费压缩图片'),
-      pHTML('Process every image with our <a href="../index.html">free online image tools</a> — resize, compress, convert, and remove backgrounds, all in your browser.',
-        '用我们的<a href="../index.html">免费在线图片工具</a>处理每一张图片——调整尺寸、压缩、转换、去背景，全部在浏览器内完成。')
+      pHTML('Process every image with our <a href="/">free online image tools</a> — resize, compress, convert, and remove backgrounds, all in your browser.',
+        '用我们的<a href="/">免费在线图片工具</a>处理每一张图片——调整尺寸、压缩、转换、去背景，全部在浏览器内完成。')
     ]
   }
 ];

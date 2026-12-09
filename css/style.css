@@ -536,6 +536,11 @@ section {
   background: #eef2ff;
 }
 
+.dropzone:has(input:focus-visible) {
+  outline: 3px solid var(--primary);
+  outline-offset: 4px;
+}
+
 .dropzone-icon {
   font-size: 56px;
   margin-bottom: 16px;
@@ -821,6 +826,17 @@ section {
 .actions .btn {
   flex: 1;
   justify-content: center;
+}
+
+.actions #downloadBtn {
+  background: linear-gradient(135deg, #4338ca, #6d28d9 55%, #be185d);
+}
+
+.actions #downloadBtn:disabled {
+  opacity: 0.6;
+  cursor: default;
+  transform: none;
+  box-shadow: none;
 }
 
 /* ============================================

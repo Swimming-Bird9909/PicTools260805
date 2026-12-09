@@ -12,6 +12,5 @@
       "source": "/QUICKSTART",
       "destination": "/QUICKSTART.html"
     }
-  ],
-  "bulkRedirectsPath": "redirects.csv"
+  ]
 }

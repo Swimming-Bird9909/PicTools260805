@@ -36,6 +36,7 @@ const indexPages = new Map([
 ]);
 
 export const config = {
+  runtime: 'nodejs',
   matcher: [
     '/blog/:path*',
     '/tools/:path*',
@@ -56,4 +57,7 @@ export default function middleware(request) {
       headers: { Location: destination + url.search },
     });
   }
+
+  // 其余请求交给托管平台继续提供原页面或返回原有状态。
+  return new Response(null, { headers: { 'x-middleware-next': '1' } });
 }

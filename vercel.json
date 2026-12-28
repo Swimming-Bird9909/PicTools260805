@@ -12,5 +12,34 @@
       "source": "/QUICKSTART",
       "destination": "/QUICKSTART.html"
     }
+  ],
+  "headers": [
+    {
+      "source": "/tools/(.*\\.html)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, stale-while-revalidate=1800"
+        }
+      ]
+    },
+    {
+      "source": "/js/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=1800"
+        }
+      ]
+    },
+    {
+      "source": "/css/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=1800"
+        }
+      ]
+    }
   ]
 }

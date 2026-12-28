@@ -13,13 +13,13 @@ const RELATED = [
 const TOOLS = [
   {
     slug: 'amazon-image-size-converter',
-    title: 'Amazon Image Size Converter — Free Online | ImageFitly',
+    title: "Amazon Product Image Resizer – 2000 × 2000 px | ImageFitly",
     h1: 'Amazon Image Size Converter',
     h1Zh: '亚马逊图片尺寸转换器',
-    sub: 'Resize product photos to Amazon\'s recommended 2000×2000px instantly. Meet Amazon\'s 85% zoom requirement and boost your listing conversion.',
-    subZh: '一键将产品图调整为亚马逊推荐的 2000×2000 像素，满足 85% 放大要求，提升商品转化率。',
+    sub: "Resize a product photo to 2000 × 2000 pixels in your browser. Preview the framing and export a JPG for your Amazon listing.",
+    subZh: "在浏览器中调整为 2000 × 2000 像素，预览商品构图后导出 JPG。",
     keywords: 'amazon image size converter, amazon product photo size, amazon main image dimensions, amazon listing image',
-    desc: 'Free online Amazon image size converter. Resize product photos to 2000×2000px, meet Amazon\'s image requirements, and optimize for higher conversion.',
+    desc: "Resize a product photo to 2000 × 2000 pixels in your browser. Preview the framing and export a JPG for your Amazon listing.",
     presets: [
       { label: 'Amazon Main', labelZh: '亚马逊主图', w: 2000, h: 2000, fit: 'contain' },
       { label: 'Amazon Gallery', labelZh: '亚马逊画廊图', w: 1500, h: 1500, fit: 'contain' },
@@ -30,36 +30,30 @@ const TOOLS = [
     defaultQuality: 0.9,
     showBg: false,
     specTable: [
-      ['Image Type', 'Recommended Size', 'Format', 'Max File Size'],
+      ['Image Type', 'Example size', 'Format', 'Example target'],
       ['Main Image', '2000 × 2000 px (1:1)', 'JPG/PNG', '10 MB'],
       ['Gallery Image', '1500 × 1500 px', 'JPG/PNG', '10 MB'],
       ['Thumbnail', '500 × 500 px', 'JPG/PNG', '10 MB'],
-      ['Zoom Requirement', '85% of frame filled', '—', '—'],
     ],
     zh: {
       spec: [
-        ['图片类型', '推荐尺寸', '格式', '最大文件大小'],
+        ['图片类型', '示例尺寸', '格式', '示例目标'],
         ['主图', '2000 × 2000 像素 (1:1)', 'JPG/PNG', '10 MB'],
         ['画廊图', '1500 × 1500 像素', 'JPG/PNG', '10 MB'],
         ['缩略图', '500 × 500 像素', 'JPG/PNG', '10 MB'],
-        ['放大要求', '填充画幅的 85%', '—', '—'],
       ],
-      intro: '亚马逊对产品图片有严格要求。主图至少需 1000×1000 像素才能启用放大功能，但 2000×2000 像素是获得最佳效果的建议尺寸。图片必须在纯白背景（RGB 255,255,255）上展示真实产品。我们的亚马逊图片尺寸转换器可一键自动满足所有这些要求。',
+      intro: "横图放入方形画布并选择留白时，上下会出现空白。如果商品太小，请先裁去原图中多余的边缘。",
       faqs: [
-        ['亚马逊产品图的最佳尺寸是多少？', '亚马逊主图建议为 2000×2000 像素。该尺寸可启用放大功能，并在所有设备上清晰展示产品。'],
-        ['亚马逊要求白底背景吗？', '是的。主产品图必须为纯白背景（RGB 255,255,255）。画廊图可以使用场景背景。'],
-        ['亚马逊的 85% 放大要求是什么？', '亚马逊要求产品至少填满画幅的 85%。我们的工具会自动添加白色留白以满足该要求。'],
-        ['可以上传 PNG 到亚马逊吗？', '可以，但 JPG 因文件更小更受推荐。亚马逊同时支持两者，我们的工具可让你选择偏好格式。'],
-        ['亚马逊图片的最大文件大小是多少？', '每张图片 10 MB。使用我们的质量滑块可将图片压缩到该限制以内。'],
+        ["正方形图片一定能通过审核吗？", "不能保证。工具只处理画布和图像，请另行检查商品占比、背景和类目规则。"],
+        ["如何检查导出文件？", "点击应用修改，对比预览尺寸和文件大小。下载后再核对商品细节。"],
+        ["一次可以处理多少张？", "当前每次处理一张。建议先用一张测试构图，确定尺寸后再处理其他图片。"],
       ],
     },
-    intro: 'Amazon has strict product image requirements. Main images must be at least 1000×1000px to enable the zoom feature, but 2000×2000px is the recommended size for best results. Images must show the actual product on a pure white background (RGB 255,255,255). Our Amazon Image Size Converter automatically meets all these requirements in one click.',
+    intro: "A 2400 × 1600 source on a square canvas leaves space above and below in Contain mode. Crop excess margins in the source first if the product looks too small.",
     faqs: [
-      ['What is the best Amazon product image size?', 'Amazon recommends 2000×2000 pixels for main product images. This size enables the zoom feature and displays the product clearly on all devices.'],
-      ['Does Amazon require a white background?', 'Yes. The main product image must have a pure white background (RGB 255,255,255). Gallery images can have lifestyle backgrounds.'],
-      ['What is the 85% zoom requirement on Amazon?', 'Amazon requires the product to fill at least 85% of the image frame. Our tool automatically adds white padding to meet this requirement.'],
-      ['Can I upload PNG to Amazon?', 'Yes, but JPG is preferred for smaller file size. Amazon supports both, and our tool lets you choose your preferred format.'],
-      ['What is the maximum file size for Amazon images?', '10 MB per image. Use our quality slider to compress your images below this limit.'],
+      ["Does a square photo guarantee approval?", "No. Resizing changes the canvas. Check the actual product coverage, background and category rules separately."],
+      ["How do I check the result?", "Click Apply Changes to see the pixel dimensions and file size. Download a sample and check the fine details."],
+      ["Can I resize several files together?", "The free tool processes one photo at a time. Check one sample before repeating those settings on the rest."],
     ],
   },
   {
@@ -115,62 +109,60 @@ const TOOLS = [
   },
   {
     slug: 'etsy-photo-resize',
-    title: 'Etsy Photo Resize Tool — Free Online | ImageFitly',
+    title: "Etsy Photo Resizer for Listings and Thumbnails | ImageFitly",
     h1: 'Etsy Photo Resize Tool',
     h1Zh: 'Etsy 图片调整工具',
-    sub: 'Resize listing photos to Etsy\'s 2000px recommendation. Perfect dimensions for handmade, vintage, and craft products.',
-    subZh: '将商品图调整为 Etsy 推荐的 2000 像素宽。手工艺品、复古商品与手工创作者的完美尺寸。',
+    sub: "Make a square Etsy listing photo or a 2000 × 1500 landscape image. Preview the crop around your handmade item before downloading.",
+    subZh: "可制作方形商品图或 2000 × 1500 像素的横图，下载前检查手工商品的边缘。",
     keywords: 'etsy photo resize, etsy listing image size, etsy image dimensions, etsy photo requirements',
-    desc: 'Free Etsy photo resize tool. Resize your listing photos to Etsy\'s recommended 2000px width for the best quality display.',
+    desc: "Make a square Etsy listing photo or a 2000 × 1500 landscape image. Preview the crop around your handmade item before downloading.",
     presets: [
       { label: 'Etsy Listing', labelZh: 'Etsy 商品图', w: 2000, h: 2000, fit: 'contain' },
       { label: 'Etsy Square', labelZh: 'Etsy 方形图', w: 1000, h: 1000, fit: 'contain' },
-      { label: 'Etsy Portrait', labelZh: 'Etsy 竖图', w: 2000, h: 1500, fit: 'contain' },
+      { label: 'Etsy Landscape', labelZh: 'Etsy 横图', w: 2000, h: 1500, fit: 'contain' },
       { label: 'Custom Size', labelZh: '自定义尺寸', w: 1000, h: 1000, fit: 'contain' },
     ],
     defaultFormat: 'image/jpeg',
     defaultQuality: 0.9,
     showBg: false,
     specTable: [
-      ['Image Type', 'Recommended Size', 'Format', 'Notes'],
-      ['Listing Photo', '2000 px wide', 'JPG/PNG/GIF', 'Best quality'],
+      ['Image Type', 'Example size', 'Format', 'Notes'],
+      ['Listing Photo', '2000 px wide', 'JPG/PNG', 'Best quality'],
       ['Square Thumbnail', '1000 × 1000 px', 'JPG/PNG', 'Search results'],
       ['Profile Photo', '500 × 500 px', 'JPG/PNG', 'Avatar'],
       ['Shop Banner', '3360 × 840 px', 'JPG/PNG', 'Shop header'],
     ],
     zh: {
       spec: [
-        ['图片类型', '推荐尺寸', '格式', '说明'],
-        ['商品图', '宽 2000 像素', 'JPG/PNG/GIF', '最佳画质'],
+        ['图片类型', '示例尺寸', '格式', '说明'],
+        ['商品图', '宽 2000 像素', 'JPG/PNG', '最佳画质'],
         ['方形缩略图', '1000 × 1000 像素', 'JPG/PNG', '搜索结果'],
         ['头像', '500 × 500 像素', 'JPG/PNG', '头像'],
         ['店铺横幅', '3360 × 840 像素', 'JPG/PNG', '店铺头部'],
       ],
-      intro: 'Etsy 建议商品图最长边至少 2000 像素以获得最佳放大显示效果。更高分辨率的图片在 Etsy 上已被证实能带来更好的转化。我们的工具在保持画质的同时将图片调整为 Etsy 完美尺寸。',
+      intro: "以项链为例，对比方形缩略图与横图，保留链扣与吊坠，最后用手机查看店铺预览。",
       faqs: [
-        ['Etsy 商品图的最佳尺寸是多少？', 'Etsy 建议最长边为 2000 像素。1500–2000 像素的图片可放大显示，其中 2000 像素是最佳选择。'],
-        ['Etsy 应该用 JPG 还是 PNG？', '照片首选 JPG（文件更小）。仅在需要透明度时使用 PNG。我们的工具默认使用最佳质量的 JPG。'],
-        ['一个 Etsy 商品图可以放几张照片？', 'Etsy 每个商品最多可放 10 张照片。可使用多个角度和场景图。'],
-        ['Etsy 会自动裁剪我的图片吗？', '不会。Etsy 会保留你的宽高比。使用我们的预设尺寸可获得最佳显示效果而无需裁剪。'],
+        ["横图能做方形缩略图吗？", "选择 1000 × 1000 预设。等比适应会增加留白，铺满则会裁掉部分边缘。"],
+        ["如何检查导出文件？", "点击应用修改，对比预览尺寸和文件大小。下载后再核对商品细节。"],
+        ["一次可以处理多少张？", "当前每次处理一张。建议先用一张测试构图，确定尺寸后再处理其他图片。"],
       ],
     },
-    intro: 'Etsy recommends listing photos be at least 2000 pixels on the longest side for the best quality zoom display. Higher resolution images are proven to convert better on Etsy. Our tool resizes your photos to Etsy-perfect dimensions while maintaining quality.',
+    intro: "For a necklace, compare the square thumbnail with the wide photo. Keep the clasp and pendant visible and check the shop preview on a phone.",
     faqs: [
-      ['What is the best image size for Etsy listings?', 'Etsy recommends 2000 pixels on the longest side. Images between 1500-2000px display with zoom, but 2000px is the sweet spot.'],
-      ['Should I use JPG or PNG for Etsy?', 'JPG is preferred for photos (smaller files). Use PNG only when you need transparency. Our tool defaults to JPG with optimal quality.'],
-      ['How many photos per Etsy listing?', 'Etsy allows up to 10 photos per listing. Use multiple angles and lifestyle shots.'],
-      ['Does Etsy auto-crop my images?', 'No. Etsy preserves your aspect ratio. Use our preset sizes to get the best display without cropping.'],
+      ["Can I make a thumbnail from a landscape photo?", "Yes. Select the 1000 × 1000 square preset. Contain adds padding and Cover crops the edges."],
+      ["How do I check the result?", "Click Apply Changes to see the pixel dimensions and file size. Download a sample and check the fine details."],
+      ["Can I resize several files together?", "The free tool processes one photo at a time. Check one sample before repeating those settings on the rest."],
     ],
   },
   {
     slug: 'ebay-image-compressor',
-    title: 'eBay Image Compressor — Free Online | ImageFitly',
+    title: "eBay Image Compressor for Listing Photos | ImageFitly",
     h1: 'eBay Image Compressor',
     h1Zh: 'eBay 图片压缩器',
-    sub: 'Compress eBay listing images to under 500KB. Fast uploads, clear photos, more clicks.',
-    subZh: '将 eBay 商品图压缩至 500KB 以内。上传更快、画质清晰、点击更多。',
+    sub: "Compress an eBay listing photo in your browser. Adjust JPG quality, preview fine details and compare the output file size before saving.",
+    subZh: "在浏览器中压缩 eBay 商品图，调整 JPG 质量，检查细节和输出文件大小。",
     keywords: 'ebay image compressor, ebay listing photo size, ebay image requirements, compress image for ebay',
-    desc: 'Free eBay image compressor. Reduce eBay listing image file size while maintaining quality. Meet eBay\'s 500KB recommendation.',
+    desc: "Compress an eBay listing photo in your browser. Adjust JPG quality, preview fine details and compare the output file size before saving.",
     presets: [
       { label: 'eBay Square', labelZh: 'eBay 方形图', w: 1600, h: 1600, fit: 'contain' },
       { label: 'eBay Recommended', labelZh: 'eBay 推荐', w: 1000, h: 1000, fit: 'contain' },
@@ -181,32 +173,30 @@ const TOOLS = [
     defaultQuality: 0.8,
     showBg: false,
     specTable: [
-      ['Image Type', 'Recommended Size', 'Max File Size', 'Format'],
+      ['Image Type', 'Example size', 'Example target', 'Format'],
       ['Listing Photo', '1600 × 1600 px', '500 KB', 'JPG/PNG'],
       ['Gallery Photo', '1000 × 1000 px', '500 KB', 'JPG/PNG'],
       ['Thumbnail', '500 × 500 px', '500 KB', 'JPG/PNG'],
     ],
     zh: {
       spec: [
-        ['图片类型', '推荐尺寸', '最大文件大小', '格式'],
+        ['图片类型', '示例尺寸', '示例目标', '格式'],
         ['商品图', '1600 × 1600 像素', '500 KB', 'JPG/PNG'],
         ['画廊图', '1000 × 1000 像素', '500 KB', 'JPG/PNG'],
         ['缩略图', '500 × 500 像素', '500 KB', 'JPG/PNG'],
       ],
-      intro: 'eBay 建议商品图最长边至少 500 像素，1600×1600 像素是最佳选择。将文件大小控制在 500KB 以内可确保页面快速加载并获得更好的搜索排名。我们的压缩器在保持产品图清晰的同时减小文件体积。',
+      intro: "以二手相机为例，先用 1600 像素方图和 80% 的 JPG 质量，检查型号和磨损细节能否看清，再决定是否继续压缩。",
       faqs: [
-        ['eBay 的最佳图片尺寸是多少？', 'eBay 推荐 1600×1600 像素以获得最高画质显示，该尺寸支持商品图中的放大功能。'],
-        ['eBay 图片的最大文件大小是多少？', '大部分类目每张图片上限为 500KB。使用我们的质量滑块可保持在限制内。'],
-        ['eBay 接受 WEBP 图片吗？', '不接受。eBay 要求 JPG、PNG、GIF、BMP 或 TIFF。我们的工具默认输出 JPG 以获得最佳兼容性。'],
-        ['一个 eBay 商品可以加几张照片？', 'eBay 每个商品最多可加 24 张照片。使用多个角度和细节图可增强买家信心。'],
+        ["如何把文件控制在 500 KB 附近？", "把 500 KB 作为自选目标，应用修改后查看文件大小，再按需调整 JPG 质量。实际结果取决于照片。"],
+        ["如何检查导出文件？", "点击应用修改，对比预览尺寸和文件大小。下载后再核对商品细节。"],
+        ["一次可以处理多少张？", "当前每次处理一张。建议先用一张测试构图，确定尺寸后再处理其他图片。"],
       ],
     },
-    intro: 'eBay recommends listing images be at least 500 pixels on the longest side, with 1600×1600 pixels being the sweet spot. Keeping file sizes under 500KB ensures fast page loads and better search placement. Our compressor reduces file size while keeping your product photos crystal clear.',
+    intro: "For a used camera, keep the model number and wear marks legible. Try the 1600 px square at 80% JPG quality and check the output before reducing quality again.",
     faqs: [
-      ['What is the best image size for eBay?', 'eBay recommends 1600×1600 pixels for the highest quality display. This size supports the picture zoom feature in eBay listings.'],
-      ['What is the max file size for eBay images?', 'eBay allows up to 500KB per image in most categories. Use our quality slider to stay within this limit.'],
-      ['Does eBay accept WEBP images?', 'No. eBay requires JPG, PNG, GIF, BMP, or TIFF. Our tool outputs JPG by default for best compatibility.'],
-      ['How many photos can I add to an eBay listing?', 'eBay allows up to 24 photos per listing. Use multiple angles and detail shots to increase buyer confidence.'],
+      ["Can I target 500 KB?", "Use 500 KB as an optional target. Apply changes, check the file size and adjust JPG quality again if necessary. The result depends on the photo."],
+      ["How do I check the result?", "Click Apply Changes to see the pixel dimensions and file size. Download a sample and check the fine details."],
+      ["Can I resize several files together?", "The free tool processes one photo at a time. Check one sample before repeating those settings on the rest."],
     ],
   },
   {
@@ -500,6 +490,12 @@ const TOOLS = [
 ];
 
 function renderPage(tool) {
+  const catalog = ['amazon-image-size-converter','shopify-image-optimizer','etsy-photo-resize','ebay-image-compressor'].includes(tool.slug)
+    ? `<aside aria-labelledby="catalog-title" style="margin:20px auto 0;max-width:680px;padding:18px;background:#f1f5ff;color:#1e293b;border-radius:14px">
+      <h2 id="catalog-title" style="font-size:19px" data-zh="需要统一整批商品图的尺寸？">Resizing a whole product catalog?</h2>
+      <p style="margin:8px 0 10px;font-size:15px;line-height:1.6" data-zh="本页免费处理单张图片。若需定制流程，可说明商品数量、目标尺寸和更新频率，无需发送图片或账号信息。">This free tool handles one photo at a time. For a custom workflow, tell us how many products you manage, your target dimensions and how often you update them. No files or login details needed.</p>
+      <a style="display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;color:#3730a3;font-weight:600" href="../contact.html#catalog" data-zh="咨询批量图片处理">Discuss a catalog workflow</a>
+    </aside>` : '';
   const presetButtons = tool.presets.map((p, i) => {
     const sizeText = p.w ? `${p.w}×${p.h}px` : 'Custom';
     return `<button class="preset-btn${i === 0 ? ' active' : ''}" data-idx="${i}" data-en="${p.label}" data-zh="${p.labelZh || p.label}">${p.label}<small>${sizeText}</small></button>`;
@@ -690,7 +686,7 @@ function renderPage(tool) {
           </div>
         </div>
       </div>
-    </div>
+    </div>${catalog ? '\n    ' + catalog : ''}
   </div>
 </section>
 

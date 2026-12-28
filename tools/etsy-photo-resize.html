@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title data-zh="Etsy 图片调整工具 | ImageFitly 免费在线">Etsy Photo Resize Tool — Free Online | ImageFitly</title>
-  <meta name="description" content="Free Etsy photo resize tool. Resize your listing photos to Etsy's recommended 2000px width for the best quality display." data-zh="将商品图调整为 Etsy 推荐的 2000 像素宽。手工艺品、复古商品与手工创作者的完美尺寸。" />
+  <title data-zh="Etsy 图片调整工具 | ImageFitly 免费在线">Etsy Photo Resizer for Listings and Thumbnails | ImageFitly</title>
+  <meta name="description" content="Make a square Etsy listing photo or a 2000 × 1500 landscape image. Preview the crop around your handmade item before downloading." data-zh="可制作方形商品图或 2000 × 1500 像素的横图，下载前检查手工商品的边缘。" />
   <meta name="keywords" content="etsy photo resize, etsy listing image size, etsy image dimensions, etsy photo requirements" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://tools.wezzik.com/tools/etsy-photo-resize.html" />
-  <meta property="og:title" content="Etsy Photo Resize Tool — Free Online | ImageFitly" data-zh="Etsy 图片调整工具 | ImageFitly" />
-  <meta property="og:description" content="Free Etsy photo resize tool. Resize your listing photos to Etsy's recommended 2000px width for the best quality display." data-zh="将商品图调整为 Etsy 推荐的 2000 像素宽。手工艺品、复古商品与手工创作者的完美尺寸。" />
+  <meta property="og:title" content="Etsy Photo Resizer for Listings and Thumbnails | ImageFitly" data-zh="Etsy 图片调整工具 | ImageFitly" />
+  <meta property="og:description" content="Make a square Etsy listing photo or a 2000 × 1500 landscape image. Preview the crop around your handmade item before downloading." data-zh="可制作方形商品图或 2000 × 1500 像素的横图，下载前检查手工商品的边缘。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://tools.wezzik.com/tools/etsy-photo-resize.html" />
   <link rel="stylesheet" href="../css/style.css?v=20261228" />
@@ -20,7 +20,7 @@
     "@type": "WebApplication",
     "name": "Etsy Photo Resize Tool",
     "url": "https://tools.wezzik.com/tools/etsy-photo-resize.html",
-    "description": "Free Etsy photo resize tool. Resize your listing photos to Etsy's recommended 2000px width for the best quality display.",
+    "description": "Make a square Etsy listing photo or a 2000 × 1500 landscape image. Preview the crop around your handmade item before downloading.",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "Any",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -33,23 +33,18 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "What is the best image size for Etsy listings?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Etsy recommends 2000 pixels on the longest side. Images between 1500-2000px display with zoom, but 2000px is the sweet spot." }
+        "name": "Can I make a thumbnail from a landscape photo?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Select the 1000 × 1000 square preset. Contain adds padding and Cover crops the edges." }
       },
       {
         "@type": "Question",
-        "name": "Should I use JPG or PNG for Etsy?",
-        "acceptedAnswer": { "@type": "Answer", "text": "JPG is preferred for photos (smaller files). Use PNG only when you need transparency. Our tool defaults to JPG with optimal quality." }
+        "name": "How do I check the result?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Click Apply Changes to see the pixel dimensions and file size. Download a sample and check the fine details." }
       },
       {
         "@type": "Question",
-        "name": "How many photos per Etsy listing?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Etsy allows up to 10 photos per listing. Use multiple angles and lifestyle shots." }
-      },
-      {
-        "@type": "Question",
-        "name": "Does Etsy auto-crop my images?",
-        "acceptedAnswer": { "@type": "Answer", "text": "No. Etsy preserves your aspect ratio. Use our preset sizes to get the best display without cropping." }
+        "name": "Can I resize several files together?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The free tool processes one photo at a time. Check one sample before repeating those settings on the rest." }
       }
     ]
   }
@@ -83,7 +78,7 @@
 <section class="tool-hero">
   <div class="container">
     <h1 data-zh="Etsy 图片调整工具">Etsy Photo Resize Tool</h1>
-    <p data-zh="将商品图调整为 Etsy 推荐的 2000 像素宽。手工艺品、复古商品与手工创作者的完美尺寸。">Resize listing photos to Etsy's 2000px recommendation. Perfect dimensions for handmade, vintage, and craft products.</p>
+    <p data-zh="可制作方形商品图或 2000 × 1500 像素的横图，下载前检查手工商品的边缘。">Make a square Etsy listing photo or a 2000 × 1500 landscape image. Preview the crop around your handmade item before downloading.</p>
     <div class="tool-meta">
       <span data-zh="⚡ 100% 免费">⚡ 100% Free</span>
       <span data-zh="🔒 100% 隐私">🔒 100% Private</span>
@@ -121,7 +116,7 @@
             <div class="preset-grid" id="presetGrid">
               <button class="preset-btn active" data-idx="0" data-en="Etsy Listing" data-zh="Etsy 商品图">Etsy Listing<small>2000×2000px</small></button>
             <button class="preset-btn" data-idx="1" data-en="Etsy Square" data-zh="Etsy 方形图">Etsy Square<small>1000×1000px</small></button>
-            <button class="preset-btn" data-idx="2" data-en="Etsy Portrait" data-zh="Etsy 竖图">Etsy Portrait<small>2000×1500px</small></button>
+            <button class="preset-btn" data-idx="2" data-en="Etsy Landscape" data-zh="Etsy 横图">Etsy Landscape<small>2000×1500px</small></button>
             <button class="preset-btn" data-idx="3" data-en="Custom Size" data-zh="自定义尺寸">Custom Size<small>1000×1000px</small></button>
             </div>
 
@@ -176,6 +171,11 @@
         </div>
       </div>
     </div>
+    <aside aria-labelledby="catalog-title" style="margin:20px auto 0;max-width:680px;padding:18px;background:#f1f5ff;color:#1e293b;border-radius:14px">
+      <h2 id="catalog-title" style="font-size:19px" data-zh="需要统一整批商品图的尺寸？">Resizing a whole product catalog?</h2>
+      <p style="margin:8px 0 10px;font-size:15px;line-height:1.6" data-zh="本页免费处理单张图片。若需定制流程，可说明商品数量、目标尺寸和更新频率，无需发送图片或账号信息。">This free tool handles one photo at a time. For a custom workflow, tell us how many products you manage, your target dimensions and how often you update them. No files or login details needed.</p>
+      <a style="display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;color:#3730a3;font-weight:600" href="../contact.html#catalog" data-zh="咨询批量图片处理">Discuss a catalog workflow</a>
+    </aside>
   </div>
 </section>
 
@@ -184,12 +184,12 @@
   <div class="container">
     <div class="prose">
       <h2 data-zh="关于本工具">About this tool</h2>
-      <p data-zh="Etsy 建议商品图最长边至少 2000 像素以获得最佳放大显示效果。更高分辨率的图片在 Etsy 上已被证实能带来更好的转化。我们的工具在保持画质的同时将图片调整为 Etsy 完美尺寸。">Etsy recommends listing photos be at least 2000 pixels on the longest side for the best quality zoom display. Higher resolution images are proven to convert better on Etsy. Our tool resizes your photos to Etsy-perfect dimensions while maintaining quality.</p>
+      <p data-zh="以项链为例，对比方形缩略图与横图，保留链扣与吊坠，最后用手机查看店铺预览。">For a necklace, compare the square thumbnail with the wide photo. Keep the clasp and pendant visible and check the shop preview on a phone.</p>
 
       <h2 data-zh="推荐尺寸">Recommended Sizes</h2>
       <table>
-        <tr><th><span data-zh="图片类型">Image Type</span></th><th><span data-zh="推荐尺寸">Recommended Size</span></th><th><span data-zh="格式">Format</span></th><th><span data-zh="说明">Notes</span></th></tr>
-          <tr><td><span data-zh="商品图">Listing Photo</span></td><td><span data-zh="宽 2000 像素">2000 px wide</span></td><td><span data-zh="JPG/PNG/GIF">JPG/PNG/GIF</span></td><td><span data-zh="最佳画质">Best quality</span></td></tr>
+        <tr><th><span data-zh="图片类型">Image Type</span></th><th><span data-zh="示例尺寸">Example size</span></th><th><span data-zh="格式">Format</span></th><th><span data-zh="说明">Notes</span></th></tr>
+          <tr><td><span data-zh="商品图">Listing Photo</span></td><td><span data-zh="宽 2000 像素">2000 px wide</span></td><td><span data-zh="JPG/PNG">JPG/PNG</span></td><td><span data-zh="最佳画质">Best quality</span></td></tr>
           <tr><td><span data-zh="方形缩略图">Square Thumbnail</span></td><td><span data-zh="1000 × 1000 像素">1000 × 1000 px</span></td><td><span data-zh="JPG/PNG">JPG/PNG</span></td><td><span data-zh="搜索结果">Search results</span></td></tr>
           <tr><td><span data-zh="头像">Profile Photo</span></td><td><span data-zh="500 × 500 像素">500 × 500 px</span></td><td><span data-zh="JPG/PNG">JPG/PNG</span></td><td><span data-zh="头像">Avatar</span></td></tr>
           <tr><td><span data-zh="店铺横幅">Shop Banner</span></td><td><span data-zh="3360 × 840 像素">3360 × 840 px</span></td><td><span data-zh="JPG/PNG">JPG/PNG</span></td><td><span data-zh="店铺头部">Shop header</span></td></tr>
@@ -217,23 +217,18 @@
     <div class="faq">
       
       <div class="faq-item open">
-        <button class="faq-q" data-zh="Etsy 商品图的最佳尺寸是多少？">What is the best image size for Etsy listings?</button>
-        <div class="faq-a"><p data-zh="Etsy 建议最长边为 2000 像素。1500–2000 像素的图片可放大显示，其中 2000 像素是最佳选择。">Etsy recommends 2000 pixels on the longest side. Images between 1500-2000px display with zoom, but 2000px is the sweet spot.</p></div>
+        <button class="faq-q" data-zh="横图能做方形缩略图吗？">Can I make a thumbnail from a landscape photo?</button>
+        <div class="faq-a"><p data-zh="选择 1000 × 1000 预设。等比适应会增加留白，铺满则会裁掉部分边缘。">Yes. Select the 1000 × 1000 square preset. Contain adds padding and Cover crops the edges.</p></div>
       </div>
       
       <div class="faq-item">
-        <button class="faq-q" data-zh="Etsy 应该用 JPG 还是 PNG？">Should I use JPG or PNG for Etsy?</button>
-        <div class="faq-a"><p data-zh="照片首选 JPG（文件更小）。仅在需要透明度时使用 PNG。我们的工具默认使用最佳质量的 JPG。">JPG is preferred for photos (smaller files). Use PNG only when you need transparency. Our tool defaults to JPG with optimal quality.</p></div>
+        <button class="faq-q" data-zh="如何检查导出文件？">How do I check the result?</button>
+        <div class="faq-a"><p data-zh="点击应用修改，对比预览尺寸和文件大小。下载后再核对商品细节。">Click Apply Changes to see the pixel dimensions and file size. Download a sample and check the fine details.</p></div>
       </div>
       
       <div class="faq-item">
-        <button class="faq-q" data-zh="一个 Etsy 商品图可以放几张照片？">How many photos per Etsy listing?</button>
-        <div class="faq-a"><p data-zh="Etsy 每个商品最多可放 10 张照片。可使用多个角度和场景图。">Etsy allows up to 10 photos per listing. Use multiple angles and lifestyle shots.</p></div>
-      </div>
-      
-      <div class="faq-item">
-        <button class="faq-q" data-zh="Etsy 会自动裁剪我的图片吗？">Does Etsy auto-crop my images?</button>
-        <div class="faq-a"><p data-zh="不会。Etsy 会保留你的宽高比。使用我们的预设尺寸可获得最佳显示效果而无需裁剪。">No. Etsy preserves your aspect ratio. Use our preset sizes to get the best display without cropping.</p></div>
+        <button class="faq-q" data-zh="一次可以处理多少张？">Can I resize several files together?</button>
+        <div class="faq-a"><p data-zh="当前每次处理一张。建议先用一张测试构图，确定尺寸后再处理其他图片。">The free tool processes one photo at a time. Check one sample before repeating those settings on the rest.</p></div>
       </div>
     </div>
   </div>
@@ -326,7 +321,7 @@
 <script src="../js/tool-page.js"></script>
 <script>
   const toolConfig = {
-    presets: [{"label":"Etsy Listing","labelZh":"Etsy 商品图","w":2000,"h":2000,"fit":"contain"},{"label":"Etsy Square","labelZh":"Etsy 方形图","w":1000,"h":1000,"fit":"contain"},{"label":"Etsy Portrait","labelZh":"Etsy 竖图","w":2000,"h":1500,"fit":"contain"},{"label":"Custom Size","labelZh":"自定义尺寸","w":1000,"h":1000,"fit":"contain"}],
+    presets: [{"label":"Etsy Listing","labelZh":"Etsy 商品图","w":2000,"h":2000,"fit":"contain"},{"label":"Etsy Square","labelZh":"Etsy 方形图","w":1000,"h":1000,"fit":"contain"},{"label":"Etsy Landscape","labelZh":"Etsy 横图","w":2000,"h":1500,"fit":"contain"},{"label":"Custom Size","labelZh":"自定义尺寸","w":1000,"h":1000,"fit":"contain"}],
     defaultPreset: 0,
     defaultFormat: 'image/jpeg',
     defaultQuality: 0.9,

@@ -73,6 +73,25 @@
         <p data-zh="请在邮件应用中确认发送。也可以复制内容发到下方邮箱。询价无需付款。">Review and send in your email app, or copy the request to the email address below. No payment is taken.</p>
         <a href="mailto:qiuliang087@gmail.com?subject=ImageFitly%20catalog%20workflow%20inquiry">qiuliang087@gmail.com</a>
       </section>
+<script>
+(()=>{
+ const el=id=>document.getElementById(id),zh=()=>document.documentElement.lang.startsWith('zh');
+ const source=document.referrer?new URL(document.referrer):null;
+ const platform=new URLSearchParams(location.search).get('market');
+ if(platform)for(const o of el('market').options)if(o.value.toLowerCase()===platform)o.selected=true;
+ if(!platform&&source?.origin===location.origin)for(const o of el('market').options)if(source.pathname.startsWith('/tools/'+o.value.toLowerCase()+'-'))o.selected=true;
+ el('request').oninput=()=>{el('ready').hidden=true;el('notice').textContent='';el('spec').setCustomValidity('')};
+ el('request').onsubmit=e=>{
+   e.preventDefault();
+   const spec=el('spec').value.trim();
+   if(!spec){el('spec').setCustomValidity(zh()?'请填写尺寸':'Enter a size');el('spec').reportValidity();return}
+   const value='Please quote the price and turnaround for '+el('qty').value+' '+el('market').value+' photos.\nOutput: '+spec+'\nFrequency: '+el('cadence').value+'\nPlease confirm the naming format and how to review a sample before ordering.';
+   el('brief').value=value;el('mail').href='mailto:qiuliang087@gmail.com?subject=ImageFitly%20catalog%20quote&body='+encodeURIComponent(value);
+   el('ready').hidden=false;el('brief').focus();
+ };
+ el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('brief').value);el('notice').textContent=zh()?'已复制，尚未发送':'Copied. Please send it by email.'}catch{el('brief').select();el('notice').textContent=zh()?'请手动复制':'Select and copy the text above.'}};
+})();
+</script>
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin: 32px 0;">
         <div style="background: var(--bg-soft); border: 1px solid var(--border); border-radius: 12px; padding: 28px 20px; text-align: center;">
@@ -121,21 +140,5 @@
 
 <script src="js/main.js"></script>
 <script src="js/i18n.js"></script>
-<script>
-(()=>{
- const el=id=>document.getElementById(id),zh=()=>document.documentElement.lang.startsWith('zh');
- const source=document.referrer?new URL(document.referrer):null;
- if(source?.origin===location.origin)for(const o of el('market').options)if(source.pathname.startsWith('/tools/'+o.value.toLowerCase()+'-'))o.selected=true;
- el('request').oninput=()=>{el('ready').hidden=true;el('notice').textContent='';el('spec').setCustomValidity('')};
- el('request').onsubmit=e=>{
-   e.preventDefault();
-   const spec=el('spec').value.trim();
-   if(!spec){el('spec').setCustomValidity(zh()?'请填写尺寸':'Enter a size');el('spec').reportValidity();return}
-   const value='Please quote the price and turnaround for '+el('qty').value+' '+el('market').value+' photos.\nOutput: '+spec+'\nFrequency: '+el('cadence').value+'\nPlease confirm the naming format and how to review a sample before ordering.';
-   el('brief').value=value;el('mail').href='mailto:qiuliang087@gmail.com?subject=ImageFitly%20catalog%20quote&body='+encodeURIComponent(value);
-   el('ready').hidden=false;el('brief').focus();
- };
- el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('brief').value);el('notice').textContent=zh()?'已复制，尚未发送':'Copied. Please send it by email.'}catch{el('brief').select();el('notice').textContent=zh()?'请手动复制':'Select and copy the text above.'}};
-})();
-</script></body>
+</body>
 </html>

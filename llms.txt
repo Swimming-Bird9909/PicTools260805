@@ -28,3 +28,8 @@
 - PDF tools: https://wezzik.com/
 - Unit conversion: https://convert.wezzik.com/
 - Image repair: https://wipeai.wezzik.com/
+
+## Catalog workflows (2026-12-28)
+
+- Shopify, Etsy, Amazon and eBay tools accept up to 10 files per batch. Download a ZIP and an optional filename mapping CSV. No store connection or hosted image links.
+- Custom work is quoted separately at https://tools.wezzik.com/contact.html#catalog . Preparing a request does not send email or charge the visitor.

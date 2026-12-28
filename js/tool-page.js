@@ -128,6 +128,17 @@ class ToolPage {
     });
 
     this.processBtn.addEventListener("click", () => this.process());
+    this.mapBtn=document.getElementById('mapBtn');
+    this.mapBtn?.addEventListener('click',()=>{
+      if(!this.output?.batch)return;
+      const cell=value=>{
+        let v=String(value).replace(/[\r\n]/g,' ');
+        if(/^[\s\uFEFF]*[=+@-]/.test(v))v="'"+v;
+        return '"'+v.replaceAll('"','""')+'"';
+      };
+      const csv=this.output.mapping.map(row=>row.map(cell).join(',')).join('\r\n');
+      ImageEngine.download(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),'catalog-files.csv');
+    });
     this.downloadBtn.addEventListener("click", () => this.download());
     this.resetBtn.addEventListener("click", () => this.reset());
 
@@ -199,6 +210,7 @@ class ToolPage {
 
   invalidate(){
     ++this.revision;
+    if(this.mapBtn)this.mapBtn.hidden=true;
     this.downloadBtn.disabled=true;
     if(this.output?.url)URL.revokeObjectURL(this.output.url);
     this.output=null;
@@ -347,6 +359,7 @@ class ToolPage {
         tag.src='/js/jszip-3.10.1.min.js'; tag.onload=ok;tag.onerror=fail;
         document.head.appendChild(tag);
       });
+      const mapping=[['Original file','Exported file','Width','Height','Bytes']];
       const zip=batch?new JSZip():null;
       let first,bytes=0;
       for(;i<files.length;i++){
@@ -363,12 +376,17 @@ class ToolPage {
         if(bytes>104857600)throw Error(zh?'输出超过 100 MB，请减少图片。':'Output exceeds 100 MB. Select fewer photos.');
         if(!i)first=blob;
         const name=files[i].name.replace(/\.[^.]+$/,'').replace(/[\\/]/g,'_');
-        if(batch)zip.file((i+1)+'_'+name+'_'+width+'x'+height+'.'+format.split('/')[1],blob);
+        if(batch){
+          const target=(i+1)+'_'+name+'_'+width+'x'+height+'.'+format.split('/')[1];
+          zip.file(target,blob);
+          mapping.push([files[i].name,target,width,height,blob.size]);
+        }
       }
       const blob=batch?await zip.generateAsync({type:'blob'}):first;
       if(rev!==this.revision)return;
       const url=URL.createObjectURL(first);
-      this.output={blob,url,batch};
+      this.output={blob,url,batch,mapping};
+      if(this.mapBtn)this.mapBtn.hidden=!batch;
       this.previewImg.src=url;
       this.updatePreviewDisplay(width,height,'Output');
       this.fileInfo.textContent=(batch?files.length+' → ZIP · ':'')+ImageEngine.formatBytes(blob.size)+' · '+width+'×'+height+' · '+format.split('/')[1].toUpperCase();

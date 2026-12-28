@@ -12,7 +12,7 @@
   <meta property="og:description" content="Make a square Etsy listing photo or a 2000 × 1500 landscape image. Preview the crop around your handmade item before downloading." data-zh="可制作方形商品图或 2000 × 1500 像素的横图，下载前检查手工商品的边缘。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://tools.wezzik.com/tools/etsy-photo-resize.html" />
-  <link rel="preload" as="script" href="../js/tool-page.js?v=20261228b">
+  <link rel="preload" as="script" href="../js/tool-page.js?v=20261228c">
   <link rel="preload" as="script" href="../js/image-engine.js">
   <link rel="stylesheet" href="../css/style.css?v=20261228" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236366f1'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='white' font-family='Arial' font-weight='900'%3EIF%3C/text%3E%3C/svg%3E" />
@@ -55,6 +55,7 @@
  #replaceLink,.preset-btn,#editor select,#editor input:not([type=color]),#editor button{min-height:44px}
  #editor :focus-visible{outline:3px solid #4338ca;outline-offset:3px}
  #fileInfo{overflow-wrap:anywhere;color:#334155!important}
+ #mapBtn[hidden]{display:none!important}
  #editor .btn-primary,#downloadBtn:not(:disabled){background:#4338ca;color:white}
  #dropzone:focus-within{outline:3px solid #4338ca}
  #editor input:invalid{border-color:#b91c1c}
@@ -172,6 +173,7 @@
             <div class="actions">
               <button class="btn btn-primary" id="processBtn" type="button" data-en="Apply Changes" data-zh="应用修改">Apply Changes</button>
               <button class="btn btn-gradient" id="downloadBtn" type="button" disabled data-en="Download" data-zh="下载">Download</button>
+              <button type="button" id="mapBtn" class="btn" style="min-height:44px;background:#e4e9ff;color:#243584" hidden data-zh="导出文件对照表">Download filename CSV</button>
               
               <button class="btn btn-secondary" id="resetBtn" type="button" data-en="Upload New" data-zh="重新上传">Upload New</button>
             </div>
@@ -180,10 +182,12 @@
         </div>
       </div>
     </div>
+    <div style="max-width:680px;margin:20px auto;color:#334155;line-height:1.65"><p data-zh="让标签和手柄靠近画面中央。先在手机上比较下载图和商品缩略图，再决定整批的裁剪方案。">Keep labels and handles close to the center. Compare your downloaded photo with the listing thumbnail on mobile before applying the same crop to the whole collection.</p>
+    <p style="margin-top:10px" data-zh="一次处理 2 至 10 张后，可另存原文件名与导出文件名的对照表。该表用于核对，不含托管链接，不能直接导入店铺。">After processing 2–10 photos, download a separate CSV matching original names to files in the ZIP. Use it to check variants. It contains no hosted URLs and cannot be imported directly into a store.</p></div>
     <aside aria-labelledby="catalog-title" style="margin:20px auto 0;max-width:680px;padding:18px;background:#f1f5ff;color:#1e293b;border-radius:14px">
       <h2 id="catalog-title" style="font-size:19px" data-zh="需要统一整批商品图的尺寸？">Resizing a whole product catalog?</h2>
       <p style="margin:8px 0 10px;font-size:15px;line-height:1.6" data-zh="每次免费处理最多 10 张。选择完整保留可居中补边，选择裁切会剪掉边缘。若需定制流程，可说明商品数量、目标尺寸和更新频率，无需发送图片或账号信息。">Resize up to 10 photos at once for free. Choose Contain to keep the entire product centered, or Cover to crop the edges. For a custom workflow, tell us how many products you manage, your target dimensions and how often you update them. No files or login details needed.</p>
-      <a style="display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;color:#3730a3;font-weight:600" href="../contact.html#catalog" data-zh="咨询批量图片处理">Discuss a catalog workflow</a>
+      <a style="display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;color:#3730a3;font-weight:600" href="../contact.html#catalog" data-zh="获取批量处理报价">Request a catalog quote</a>
     </aside>
   </div>
 </section>
@@ -327,7 +331,7 @@
 <script defer src="../js/main.js"></script>
 <script defer src="../js/i18n.js"></script>
 <script defer src="../js/image-engine.js"></script>
-<script defer src="../js/tool-page.js?v=20261228b"></script>
+<script defer src="../js/tool-page.js?v=20261228c"></script>
 <script>
   const toolConfig = {
     presets: [{"label":"Etsy Listing","labelZh":"Etsy 商品图","w":2000,"h":2000,"fit":"contain"},{"label":"Etsy Square","labelZh":"Etsy 方形图","w":1000,"h":1000,"fit":"contain"},{"label":"Etsy Landscape","labelZh":"Etsy 横图","w":2000,"h":1500,"fit":"contain"},{"label":"Custom Size","labelZh":"自定义尺寸","w":1000,"h":1000,"fit":"contain"}],

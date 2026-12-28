@@ -64,13 +64,13 @@ const TOOLS = [
   },
   {
     slug: 'shopify-image-optimizer',
-    title: 'Shopify Image Optimizer — Compress & Resize | ImageFitly',
-    h1: 'Shopify Image Optimizer',
-    h1Zh: 'Shopify 图片优化器',
-    sub: 'Compress and resize product images for faster Shopify stores. Boost page speed, improve SEO, and increase sales.',
-    subZh: '压缩并调整产品图尺寸，让 Shopify 店铺加载更快。提升页面速度、改善 SEO、增加销量。',
+    title: 'Free Shopify Image Resizer – 2048 × 2048 px | ImageFitly',
+    h1: 'Shopify Image Resizer',
+    h1Zh: 'Shopify 商品图片尺寸调整',
+    sub: 'Resize a product photo to a 2048 × 2048 square in your browser. Keep the whole item with padding or crop to fill the frame.',
+    subZh: '在浏览器内将商品图调整为 2048 × 2048 像素。可选择留白保留完整商品，或裁剪铺满画面。',
     keywords: 'shopify image optimizer, shopify product image size, shopify image compression, shopify photo resizer',
-    desc: 'Free Shopify image optimizer. Compress and resize product images to speed up your Shopify store and improve SEO rankings.',
+    desc: 'Resize a Shopify product photo to 2048 × 2048 or a custom size. Preview padding and cropping, adjust quality and download a WebP, JPG or PNG in your browser.',
     presets: [
       { label: 'Shopify Product', labelZh: 'Shopify 产品图', w: 2048, h: 2048, fit: 'contain' },
       { label: 'Shopify Square', labelZh: 'Shopify 方形图', w: 800, h: 800, fit: 'contain' },
@@ -95,22 +95,22 @@ const TOOLS = [
         ['首页横幅', '1920 × 1080 像素', 'JPG/WEBP', '主页'],
         ['博客图', '1200 × 630 像素', 'JPG/WEBP', 'OG 图'],
       ],
-      intro: '当产品图经过合理优化后，Shopify 店铺加载更快、排名更高。我们的 Shopify 图片优化器可压缩 JPG、PNG 并转换为 WEBP，文件体积最多可缩小 80%。调整为 Shopify 推荐尺寸，缩短加载时间，提升转化。',
+      intro: "在 ImageFitly 选择 Shopify 产品图预设。若原图为 1600 × 1200 像素，等比缩放后的图像为 2048 × 1536 像素，正方形画布上下各留 256 像素。放大不会增加原图细节。",
       faqs: [
-        ['Shopify 产品图应该多大？', 'Shopify 推荐产品图为 2048×2048 像素。该尺寸支持放大功能，并在所有设备上表现良好。'],
-        ['Shopify 支持 WEBP 图片吗？', '支持，Shopify 自 2022 年起支持 WEBP。WEBP 文件比 JPG 小 25%–80%，可提升页面速度。'],
-        ['Shopify 的最佳图片格式是什么？', '照片首选 WEBP（更小且画质相当）。带透明度的图形选 PNG。JPG 则通用性最好。'],
-        ['Shopify 图片如何影响 SEO？', '图片优化直接影响 Core Web Vitals，尤其是 LCP。更小、尺寸合适的图片在谷歌搜索中排名更好。'],
-        ['可以批量优化 Shopify 图片吗？', '目前可逐张优化。批量处理请等待我们后续的 Pro 功能。'],
+        ["如何选商品图尺寸？", "先核对店铺主题的图片比例。正方形商品卡片可试 2048 × 2048，横幅可单独输入宽高。"],
+        ["为什么图片有留白？", "等比适应会保留完整物品。选择铺满会裁掉边缘，请检查手柄、标签等细节。"],
+        ["如何压缩商品图？", "用 WebP 或 JPG 导出，逐步降低质量，比较文件大小和文字清晰度。"],
+        ["需要登录店铺吗？", "此页面在浏览器内处理单张图片。下载后再到店铺后台替换商品图。"],
+        ["能一次处理多张吗？", "当前一次处理一张。先测试一张，再用相同的画布尺寸处理其余照片。"],
       ],
     },
-    intro: 'Shopify stores load faster and rank higher when product images are properly optimized. Our Shopify Image Optimizer compresses JPG, PNG, and converts to WEBP for up to 80% smaller file sizes. Resize to Shopify-recommended dimensions, reduce load times, and increase conversion.',
+    intro: "Use the Shopify Product preset in ImageFitly for square product cards. A 1600 × 1200 photo with Contain becomes 2048 × 1536 inside the square, with 256 pixels above and below. Enlarging a small source cannot restore detail.",
     faqs: [
-      ['What size should Shopify product images be?', 'Shopify recommends 2048×2048 pixels for product images. This size supports the zoom feature and works well on all devices.'],
-      ['Does Shopify support WEBP images?', 'Yes, Shopify supports WEBP since 2022. WEBP files are 25-80% smaller than JPG, improving page speed.'],
-      ['What is the best image format for Shopify?', 'WEBP is best for photos (smaller, same quality). PNG is best for graphics with transparency. JPG works universally.'],
-      ['How do Shopify images affect SEO?', 'Image optimization directly impacts Core Web Vitals, especially LCP. Smaller, properly-sized images rank better in Google search.'],
-      ['Can I batch optimize Shopify images?', 'Currently you can optimize images one at a time. For batch processing, repeat the process or use our planned Pro features.'],
+      ["What size should I use for a Shopify product photo?", "Check the aspect ratio in your theme. Try 2048 × 2048 for square cards. Enter custom dimensions for a wide banner."],
+      ["How do I avoid cropping the product?", "Use Contain to keep the entire item. Cover trims the edges, so check handles and labels in the preview."],
+      ["How can I compress a Shopify image?", "Choose WebP or JPG and lower quality in small steps. Compare the output size and inspect fine print before publishing."],
+      ["Do I need to connect my Shopify store?", "No. Resize one image in the browser, download the result and add it to your store yourself."],
+      ["Can I resize a whole collection at once?", "This page handles one photo at a time. Test one product first and use the same canvas dimensions for the rest."],
     ],
   },
   {
@@ -537,21 +537,23 @@ function renderPage(tool) {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title data-zh="${tool.h1Zh} | ImageFitly 免费在线">${tool.title}</title>
-  <meta name="description" content="${tool.desc}" data-zh="${tool.desc}" />
+  <meta name="description" content="${tool.desc}" data-zh="${tool.subZh}" />
   <meta name="keywords" content="${tool.keywords}" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://tools.wezzik.com/tools/${tool.slug}.html" />
   <meta property="og:title" content="${tool.title}" data-zh="${tool.h1Zh} | ImageFitly" />
-  <meta property="og:description" content="${tool.desc}" data-zh="${tool.desc}" />
+  <meta property="og:description" content="${tool.desc}" data-zh="${tool.subZh}" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://tools.wezzik.com/tools/${tool.slug}.html" />
-  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/style.css?v=20261228" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236366f1'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='white' font-family='Arial' font-weight='900'%3EIF%3C/text%3E%3C/svg%3E" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "${tool.h1}",
+    "url": "https://tools.wezzik.com/tools/${tool.slug}.html",
+    "description": ${JSON.stringify(tool.desc)},
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "Any",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -697,7 +699,7 @@ function renderPage(tool) {
   <div class="container">
     <div class="prose">
       <h2 data-zh="关于本工具">About this tool</h2>
-      <p data-zh="${tool.introZh}">${tool.intro}</p>
+      <p data-zh="${tool.zh.intro || tool.subZh}">${tool.intro}</p>
 
       <h2 data-zh="推荐尺寸">Recommended Sizes</h2>
       <table>

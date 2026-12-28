@@ -4,21 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title data-zh="AI 产品图背景去除器 | ImageFitly 免费在线">Product Photo Background Remover — AI Free | ImageFitly</title>
-  <meta name="description" content="Free AI-powered product photo background remover. Remove backgrounds from product images instantly. No Photoshop needed." data-zh="Free AI-powered product photo background remover. Remove backgrounds from product images instantly. No Photoshop needed." />
+  <meta name="description" content="Free AI-powered product photo background remover. Remove backgrounds from product images instantly. No Photoshop needed." data-zh="用 AI 去除产品图背景。一键获得干净的白底或透明背景。" />
   <meta name="keywords" content="product photo background remover, remove background, ai background removal, white background product photo" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://tools.wezzik.com/tools/product-photo-background-remover.html" />
   <meta property="og:title" content="Product Photo Background Remover — AI Free | ImageFitly" data-zh="AI 产品图背景去除器 | ImageFitly" />
-  <meta property="og:description" content="Free AI-powered product photo background remover. Remove backgrounds from product images instantly. No Photoshop needed." data-zh="Free AI-powered product photo background remover. Remove backgrounds from product images instantly. No Photoshop needed." />
+  <meta property="og:description" content="Free AI-powered product photo background remover. Remove backgrounds from product images instantly. No Photoshop needed." data-zh="用 AI 去除产品图背景。一键获得干净的白底或透明背景。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://tools.wezzik.com/tools/product-photo-background-remover.html" />
-  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/style.css?v=20261228" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236366f1'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='white' font-family='Arial' font-weight='900'%3EIF%3C/text%3E%3C/svg%3E" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "AI Product Photo Background Remover",
+    "url": "https://tools.wezzik.com/tools/product-photo-background-remover.html",
+    "description": "Free AI-powered product photo background remover. Remove backgrounds from product images instantly. No Photoshop needed.",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "Any",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -101,9 +103,9 @@
     <div class="app-card">
       <div class="dropzone" id="dropzone">
         <span class="dropzone-icon">📤</span>
-        <h3 data-zh="将图片拖拽到此处">Drop your image here</h3>
-        <p data-zh="或点击选择文件 — 支持 JPG、PNG、WEBP，最大 20MB">or click to browse — JPG, PNG, WEBP up to 20MB</p>
-        <input type="file" id="fileInput" accept="image/*" />
+        <h3 id="uploadTitle" data-zh="将图片拖拽到此处">Drop your image here</h3>
+        <p id="uploadInstructions" data-zh="或点击选择文件 — 支持 JPG、PNG、WEBP，最大 20MB">or click to browse — JPG, PNG, WEBP up to 20MB</p>
+        <input type="file" id="fileInput" accept="image/*" aria-labelledby="uploadTitle" aria-describedby="uploadInstructions" />
       </div>
 
       <div class="editor" id="editor">
@@ -187,7 +189,7 @@
   <div class="container">
     <div class="prose">
       <h2 data-zh="关于本工具">About this tool</h2>
-      <p data-zh="undefined">White background product photos convert better. Amazon, Walmart, and most marketplaces require or prefer pure white backgrounds. Our AI background remover automatically detects your product and creates a clean, isolated image — no Photoshop, no manual selection, no skills needed.</p>
+      <p data-zh="白底产品图能带来更好的转化。亚马逊、沃尔玛及大多数平台都要求或偏好纯白背景。我们的 AI 背景去除器能自动识别产品并生成干净、独立的图像——无需 Photoshop、无需手动选取、无需技巧。">White background product photos convert better. Amazon, Walmart, and most marketplaces require or prefer pure white backgrounds. Our AI background remover automatically detects your product and creates a clean, isolated image — no Photoshop, no manual selection, no skills needed.</p>
 
       <h2 data-zh="推荐尺寸">Recommended Sizes</h2>
       <table>
@@ -201,7 +203,7 @@
       <h2 data-zh="为什么选择 ImageFitly？">Why use ImageFitly?</h2>
       <ul>
         <li><strong data-zh="100% 免费">100% Free</strong> <span data-zh="—— 无隐藏费用、无水印、无需注册。">— No hidden costs, no watermarks, no sign-up required.</span></li>
-        <li><strong data-zh="浏览器端">Browser-based</strong> <span data-zh="—— 图片在本地处理，不会上传到任何服务器。">— Your images are processed locally. Nothing is uploaded to any server.</span></li>
+        <li><strong data-zh="浏览器端">Browser-based</strong> <span data-zh="—— 常规图片处理在本地完成；背景处理请查看处理说明。">— Routine image processing runs locally; see the processing guide for background removal.</span></li>
         <li><strong data-zh="极速">Fast</strong> <span data-zh="—— 利用设备原生算力，几秒完成处理。">— Process images in seconds using your device's native speed.</span></li>
         <li><strong data-zh="多格式">Multiple formats</strong> <span data-zh="—— 可导出 JPG、PNG 或 WEBP，质量可调。">— Export to JPG, PNG, or WEBP with adjustable quality.</span></li>
         <li><strong data-zh="自定义尺寸">Custom dimensions</strong> <span data-zh="—— 使用预设或输入任意宽高。">— Use presets or enter any custom width and height.</span></li>

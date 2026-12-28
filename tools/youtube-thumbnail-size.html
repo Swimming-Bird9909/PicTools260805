@@ -4,21 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title data-zh="YouTube 缩略图制作器 | ImageFitly 免费在线">YouTube Thumbnail Size — Free Maker | ImageFitly</title>
-  <meta name="description" content="Free YouTube thumbnail maker. Resize images to 1280×720 (perfect YouTube thumbnail size) and boost your video CTR." data-zh="Free YouTube thumbnail maker. Resize images to 1280×720 (perfect YouTube thumbnail size) and boost your video CTR." />
+  <meta name="description" content="Free YouTube thumbnail maker. Resize images to 1280×720 (perfect YouTube thumbnail size) and boost your video CTR." data-zh="制作 1280×720 的吸睛 YouTube 缩略图。提升点击率，助力频道成长。" />
   <meta name="keywords" content="youtube thumbnail size, youtube thumbnail maker, youtube thumbnail dimensions, youtube cover size" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://tools.wezzik.com/tools/youtube-thumbnail-size.html" />
   <meta property="og:title" content="YouTube Thumbnail Size — Free Maker | ImageFitly" data-zh="YouTube 缩略图制作器 | ImageFitly" />
-  <meta property="og:description" content="Free YouTube thumbnail maker. Resize images to 1280×720 (perfect YouTube thumbnail size) and boost your video CTR." data-zh="Free YouTube thumbnail maker. Resize images to 1280×720 (perfect YouTube thumbnail size) and boost your video CTR." />
+  <meta property="og:description" content="Free YouTube thumbnail maker. Resize images to 1280×720 (perfect YouTube thumbnail size) and boost your video CTR." data-zh="制作 1280×720 的吸睛 YouTube 缩略图。提升点击率，助力频道成长。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://tools.wezzik.com/tools/youtube-thumbnail-size.html" />
-  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/style.css?v=20261228" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236366f1'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='white' font-family='Arial' font-weight='900'%3EIF%3C/text%3E%3C/svg%3E" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "YouTube Thumbnail Maker",
+    "url": "https://tools.wezzik.com/tools/youtube-thumbnail-size.html",
+    "description": "Free YouTube thumbnail maker. Resize images to 1280×720 (perfect YouTube thumbnail size) and boost your video CTR.",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "Any",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -96,9 +98,9 @@
     <div class="app-card">
       <div class="dropzone" id="dropzone">
         <span class="dropzone-icon">📤</span>
-        <h3 data-zh="将图片拖拽到此处">Drop your image here</h3>
-        <p data-zh="或点击选择文件 — 支持 JPG、PNG、WEBP，最大 20MB">or click to browse — JPG, PNG, WEBP up to 20MB</p>
-        <input type="file" id="fileInput" accept="image/*" />
+        <h3 id="uploadTitle" data-zh="将图片拖拽到此处">Drop your image here</h3>
+        <p id="uploadInstructions" data-zh="或点击选择文件 — 支持 JPG、PNG、WEBP，最大 20MB">or click to browse — JPG, PNG, WEBP up to 20MB</p>
+        <input type="file" id="fileInput" accept="image/*" aria-labelledby="uploadTitle" aria-describedby="uploadInstructions" />
       </div>
 
       <div class="editor" id="editor">
@@ -181,7 +183,7 @@
   <div class="container">
     <div class="prose">
       <h2 data-zh="关于本工具">About this tool</h2>
-      <p data-zh="undefined">YouTube thumbnails are the single most important factor for video click-through rate. The optimal size is 1280×720 pixels (16:9 aspect ratio), with a maximum file size of 2MB. Use bold text, contrasting colors, and clear faces to maximize CTR.</p>
+      <p data-zh="YouTube 缩略图是影响视频点击率的最重要因素。最佳尺寸为 1280×720 像素（16:9 宽高比），最大文件大小为 2MB。使用醒目文字、对比色和清晰人物可最大化点击率。">YouTube thumbnails are the single most important factor for video click-through rate. The optimal size is 1280×720 pixels (16:9 aspect ratio), with a maximum file size of 2MB. Use bold text, contrasting colors, and clear faces to maximize CTR.</p>
 
       <h2 data-zh="推荐尺寸">Recommended Sizes</h2>
       <table>
@@ -194,7 +196,7 @@
       <h2 data-zh="为什么选择 ImageFitly？">Why use ImageFitly?</h2>
       <ul>
         <li><strong data-zh="100% 免费">100% Free</strong> <span data-zh="—— 无隐藏费用、无水印、无需注册。">— No hidden costs, no watermarks, no sign-up required.</span></li>
-        <li><strong data-zh="浏览器端">Browser-based</strong> <span data-zh="—— 图片在本地处理，不会上传到任何服务器。">— Your images are processed locally. Nothing is uploaded to any server.</span></li>
+        <li><strong data-zh="浏览器端">Browser-based</strong> <span data-zh="—— 常规图片处理在本地完成；背景处理请查看处理说明。">— Routine image processing runs locally; see the processing guide for background removal.</span></li>
         <li><strong data-zh="极速">Fast</strong> <span data-zh="—— 利用设备原生算力，几秒完成处理。">— Process images in seconds using your device's native speed.</span></li>
         <li><strong data-zh="多格式">Multiple formats</strong> <span data-zh="—— 可导出 JPG、PNG 或 WEBP，质量可调。">— Export to JPG, PNG, or WEBP with adjustable quality.</span></li>
         <li><strong data-zh="自定义尺寸">Custom dimensions</strong> <span data-zh="—— 使用预设或输入任意宽高。">— Use presets or enter any custom width and height.</span></li>

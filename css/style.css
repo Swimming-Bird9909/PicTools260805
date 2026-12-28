@@ -1164,3 +1164,11 @@ section {
     padding: 20px;
   }
 }
+
+/* 窄屏保留尺寸表的四列和单位，避免页面横向滚动。 */
+.tool-hero p, .tool-meta { color: #475569; }
+@media (max-width: 540px) {
+  .prose table { table-layout: fixed; font-size: 13px; }
+  .prose th, .prose td { padding: 9px 4px; overflow-wrap: anywhere; }
+  .prose th:nth-child(2) { width: 30%; }
+}

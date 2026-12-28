@@ -4,21 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title data-zh="亚马逊图片尺寸转换器 | ImageFitly 免费在线">Amazon Image Size Converter — Free Online | ImageFitly</title>
-  <meta name="description" content="Free online Amazon image size converter. Resize product photos to 2000×2000px, meet Amazon's image requirements, and optimize for higher conversion." data-zh="Free online Amazon image size converter. Resize product photos to 2000×2000px, meet Amazon's image requirements, and optimize for higher conversion." />
+  <meta name="description" content="Free online Amazon image size converter. Resize product photos to 2000×2000px, meet Amazon's image requirements, and optimize for higher conversion." data-zh="一键将产品图调整为亚马逊推荐的 2000×2000 像素，满足 85% 放大要求，提升商品转化率。" />
   <meta name="keywords" content="amazon image size converter, amazon product photo size, amazon main image dimensions, amazon listing image" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://tools.wezzik.com/tools/amazon-image-size-converter.html" />
   <meta property="og:title" content="Amazon Image Size Converter — Free Online | ImageFitly" data-zh="亚马逊图片尺寸转换器 | ImageFitly" />
-  <meta property="og:description" content="Free online Amazon image size converter. Resize product photos to 2000×2000px, meet Amazon's image requirements, and optimize for higher conversion." data-zh="Free online Amazon image size converter. Resize product photos to 2000×2000px, meet Amazon's image requirements, and optimize for higher conversion." />
+  <meta property="og:description" content="Free online Amazon image size converter. Resize product photos to 2000×2000px, meet Amazon's image requirements, and optimize for higher conversion." data-zh="一键将产品图调整为亚马逊推荐的 2000×2000 像素，满足 85% 放大要求，提升商品转化率。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://tools.wezzik.com/tools/amazon-image-size-converter.html" />
-  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/style.css?v=20261228" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236366f1'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='white' font-family='Arial' font-weight='900'%3EIF%3C/text%3E%3C/svg%3E" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Amazon Image Size Converter",
+    "url": "https://tools.wezzik.com/tools/amazon-image-size-converter.html",
+    "description": "Free online Amazon image size converter. Resize product photos to 2000×2000px, meet Amazon's image requirements, and optimize for higher conversion.",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "Any",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -101,9 +103,9 @@
     <div class="app-card">
       <div class="dropzone" id="dropzone">
         <span class="dropzone-icon">📤</span>
-        <h3 data-zh="将图片拖拽到此处">Drop your image here</h3>
-        <p data-zh="或点击选择文件 — 支持 JPG、PNG、WEBP，最大 20MB">or click to browse — JPG, PNG, WEBP up to 20MB</p>
-        <input type="file" id="fileInput" accept="image/*" />
+        <h3 id="uploadTitle" data-zh="将图片拖拽到此处">Drop your image here</h3>
+        <p id="uploadInstructions" data-zh="或点击选择文件 — 支持 JPG、PNG、WEBP，最大 20MB">or click to browse — JPG, PNG, WEBP up to 20MB</p>
+        <input type="file" id="fileInput" accept="image/*" aria-labelledby="uploadTitle" aria-describedby="uploadInstructions" />
       </div>
 
       <div class="editor" id="editor">
@@ -187,7 +189,7 @@
   <div class="container">
     <div class="prose">
       <h2 data-zh="关于本工具">About this tool</h2>
-      <p data-zh="undefined">Amazon has strict product image requirements. Main images must be at least 1000×1000px to enable the zoom feature, but 2000×2000px is the recommended size for best results. Images must show the actual product on a pure white background (RGB 255,255,255). Our Amazon Image Size Converter automatically meets all these requirements in one click.</p>
+      <p data-zh="亚马逊对产品图片有严格要求。主图至少需 1000×1000 像素才能启用放大功能，但 2000×2000 像素是获得最佳效果的建议尺寸。图片必须在纯白背景（RGB 255,255,255）上展示真实产品。我们的亚马逊图片尺寸转换器可一键自动满足所有这些要求。">Amazon has strict product image requirements. Main images must be at least 1000×1000px to enable the zoom feature, but 2000×2000px is the recommended size for best results. Images must show the actual product on a pure white background (RGB 255,255,255). Our Amazon Image Size Converter automatically meets all these requirements in one click.</p>
 
       <h2 data-zh="推荐尺寸">Recommended Sizes</h2>
       <table>
@@ -201,7 +203,7 @@
       <h2 data-zh="为什么选择 ImageFitly？">Why use ImageFitly?</h2>
       <ul>
         <li><strong data-zh="100% 免费">100% Free</strong> <span data-zh="—— 无隐藏费用、无水印、无需注册。">— No hidden costs, no watermarks, no sign-up required.</span></li>
-        <li><strong data-zh="浏览器端">Browser-based</strong> <span data-zh="—— 图片在本地处理，不会上传到任何服务器。">— Your images are processed locally. Nothing is uploaded to any server.</span></li>
+        <li><strong data-zh="浏览器端">Browser-based</strong> <span data-zh="—— 常规图片处理在本地完成；背景处理请查看处理说明。">— Routine image processing runs locally; see the processing guide for background removal.</span></li>
         <li><strong data-zh="极速">Fast</strong> <span data-zh="—— 利用设备原生算力，几秒完成处理。">— Process images in seconds using your device's native speed.</span></li>
         <li><strong data-zh="多格式">Multiple formats</strong> <span data-zh="—— 可导出 JPG、PNG 或 WEBP，质量可调。">— Export to JPG, PNG, or WEBP with adjustable quality.</span></li>
         <li><strong data-zh="自定义尺寸">Custom dimensions</strong> <span data-zh="—— 使用预设或输入任意宽高。">— Use presets or enter any custom width and height.</span></li>

@@ -59,7 +59,14 @@
     ]
   }
   </script>
-</head>
+<style>
+ #replaceLink,.preset-btn,#editor select,#editor input:not([type=color]),#editor button{min-height:44px}
+ #editor :focus-visible{outline:3px solid #4338ca;outline-offset:3px}
+ #fileInfo{overflow-wrap:anywhere;color:#334155!important}
+ #editor .btn-primary,#downloadBtn:not(:disabled){background:#4338ca;color:white}
+ #dropzone:focus-within{outline:3px solid #4338ca}
+ #editor input:invalid{border-color:#b91c1c}
+ </style></head>
 <body>
 
 <header class="header">
@@ -333,7 +340,7 @@
 <script src="../js/main.js"></script>
 <script src="../js/i18n.js"></script>
 <script src="../js/image-engine.js"></script>
-<script src="../js/tool-page.js"></script>
+<script src="../js/tool-page.js?v=20261228b"></script>
 <script>
   const toolConfig = {
     presets: [{"label":"White BG Square","labelZh":"白底方形","w":1500,"h":1500,"fit":"contain"},{"label":"White BG Portrait","labelZh":"白底竖图","w":1500,"h":2000,"fit":"contain"},{"label":"Transparent","labelZh":"透明背景","w":1500,"h":1500,"fit":"contain"},{"label":"Custom Size","labelZh":"自定义尺寸","w":1000,"h":1000,"fit":"contain"}],
@@ -347,7 +354,7 @@
   });
 </script>
 <script src="../js/counter-config.js"></script>
-<script src="../js/counter.js"></script>
+<script async src="../js/counter.js"></script>
 
 </body>
 </html>

@@ -42,9 +42,20 @@ class ToolPage {
 
   init() {
     this.cacheElements();
+    this.revision = 0;
+    this.files = [];
+    this.formatSelect.value = this.state.format;
+    this.fileInfo.setAttribute('role','status');
+    for (const control of [this.widthInput,this.heightInput,this.fitSelect,this.formatSelect,this.qualityInput,this.bgColorInput]){
+      const label=control.closest('.control-group')?.querySelector('label');
+      if(label && !label.htmlFor) label.htmlFor=control.id;
+    }
+    this.widthInput.setAttribute('aria-label','Width / 宽度');
+    this.heightInput.setAttribute('aria-label','Height / 高度');
     this.bindEvents();
     this.renderPresets();
     this.updateDimensionInputs();
+    if(this.fileInput.files.length) this.choose(this.fileInput.files);
     window.addEventListener('imagefitly:lang', () => this.refreshI18n());
   }
 
@@ -73,7 +84,7 @@ class ToolPage {
   }
 
   bindEvents() {
-    this.fileInput.addEventListener("change", (e) => this.handleFile(e.target.files[0]));
+    this.fileInput.addEventListener("change", (e) => this.choose(e.target.files));
 
     ["dragover", "dragenter"].forEach((ev) => {
       this.dropzone.addEventListener(ev, (e) => {
@@ -89,8 +100,7 @@ class ToolPage {
     });
     this.dropzone.addEventListener("drop", (e) => {
       e.preventDefault();
-      const file = e.dataTransfer.files[0];
-      if (file) this.handleFile(file);
+      this.choose(e.dataTransfer.files);
     });
 
     this.widthInput.addEventListener("input", () => {
@@ -110,11 +120,11 @@ class ToolPage {
       this.schedulePreview();
     });
     this.qualityInput.addEventListener("input", () => {
-      this.state.quality = parseFloat(this.qualityInput.value);
+      this.state.quality = parseFloat(this.qualityInput.value); this.invalidate();
       this.qualityVal.textContent = Math.round(this.state.quality * 100) + "%";
     });
     this.formatSelect.addEventListener("change", () => {
-      this.state.format = this.formatSelect.value;
+      this.state.format = this.formatSelect.value; this.invalidate();
     });
 
     this.processBtn.addEventListener("click", () => this.process());
@@ -130,7 +140,7 @@ class ToolPage {
     if (this.previewCanvasBox) {
       this.previewCanvasBox.addEventListener("click", () => this.openFilePicker());
     }
-    if (this.previewImg) {
+    if (this.previewImg && !this.previewCanvasBox?.contains(this.previewImg)) {
       this.previewImg.addEventListener("click", () => this.openFilePicker());
     }
     // Persistent "click image to replace" link below the preview
@@ -187,7 +197,32 @@ class ToolPage {
     this.fileInput.click();
   }
 
-  async handleFile(file) {
+  invalidate(){
+    ++this.revision;
+    this.downloadBtn.disabled=true;
+    if(this.output?.url)URL.revokeObjectURL(this.output.url);
+    this.output=null;
+    if(this.state.file)this.fileInfo.textContent=this.files.length>1
+      ? (this.lang==='zh'?'首张预览，共 '+this.files.length+' 张':'Preview 1 of '+this.files.length)
+      : this.state.file.name;
+  }
+
+  validSize(){
+    const w=Number(this.widthInput.value),h=Number(this.heightInput.value);
+    return [w,h].every(n=>Number.isInteger(n)&&n>=1&&n<=8000)&&w*h<=16000000;
+  }
+
+  async choose(list){
+    const files=Array.from(list);
+    if(!files.length)return;
+    const token=this.pick=(this.pick||0)+1;
+    this.fileInput.value='';
+    this.invalidate();
+    if(files.length>(this.fileInput.multiple?10:1)||files.some(f=>!f.type.startsWith('image/')||f.size>this.config.maxFileSizeMB*1048576)){
+      showToast(this.lang==='zh'?'请检查图片格式、数量与文件大小。':'Check the image format, count and file size.','error');
+      return;
+    }
+    const file=files[0];
     if (!file) return;
     if (file.size > this.config.maxFileSizeMB * 1024 * 1024) {
       showToast(this.tr('tool.fileTooLarge', `File too large. Max ${this.config.maxFileSizeMB}MB.`, { max: this.config.maxFileSizeMB }), "error");
@@ -195,7 +230,12 @@ class ToolPage {
     }
     try {
       const { img, file: f } = await ImageEngine.loadFile(file);
+      if(token!==this.pick)return;
+      this.files=files;
       this.state.img = img;
+      if(!this.config.presets[this.state.selectedPreset]?.w){
+        this.state.width=img.width; this.state.height=img.height; this.updateDimensionInputs();
+      }
       this.state.file = f;
       this.output = null;
       this.previewImg.src = img.src;
@@ -211,21 +251,28 @@ class ToolPage {
   }
 
   schedulePreview() {
+    this.invalidate();
+    if(!this.validSize()){
+      this.fileInfo.textContent=this.lang==='zh'?'宽高须为 1 至 8000 的整数，最多 1600 万像素。':'Enter whole pixels from 1 to 8000, up to 16 megapixels.';
+      this.processBtn.disabled=true;return;
+    }
+    if(!this.busy)this.processBtn.disabled=false;
     if (this.previewTimer) clearTimeout(this.previewTimer);
     this.previewTimer = setTimeout(() => this.livePreview(), 120);
   }
 
   livePreview() {
-    if (!this.state.img) return;
+    if (!this.state.img||!this.validSize()) return;
     try {
+      const ratio=Math.min(1,640/Math.max(this.state.width,this.state.height));
       const canvas = ImageEngine.resize(this.state.img, {
-        width: this.state.width,
-        height: this.state.height,
+        width: Math.max(1,Math.round(this.state.width*ratio)),
+        height: Math.max(1,Math.round(this.state.height*ratio)),
         fit: this.state.fit,
         background: this.state.bgColor,
       });
       this.previewImg.src = canvas.toDataURL("image/png");
-      this.updatePreviewDisplay(canvas.width, canvas.height);
+      this.updatePreviewDisplay(this.state.width, this.state.height);
     } catch (e) {
       console.error("Preview error:", e);
     }
@@ -259,13 +306,10 @@ class ToolPage {
     let displayW = Math.round(w * scale);
     let displayH = Math.round(h * scale);
 
-    // Ensure minimum visibility
-    const MIN_DISPLAY = 50;
-    if (displayW < MIN_DISPLAY || displayH < MIN_DISPLAY) {
-      const minScale = MIN_DISPLAY / Math.min(w, h);
-      displayW = Math.round(w * minScale);
-      displayH = Math.round(h * minScale);
-    }
+    const limit=Math.min(300,Math.max(120,window.innerWidth-100));
+    scale=Math.min(scale,limit/Math.max(w,h));
+    displayW=Math.max(1,Math.round(w*scale));
+    displayH=Math.max(1,Math.round(h*scale));
 
     // Apply size to both img and its container for crisp border
     this.previewImg.style.width = displayW + "px";
@@ -286,33 +330,56 @@ class ToolPage {
     this.previewZoom.textContent = pct < 100 ? `Preview at ${pct}%` : "";
   }
 
-  async   process() {
-    if (!this.state.img) return;
-    this.processBtn.disabled = true;
-    this.processBtn.textContent = this.tr('tool.processing', 'Processing...');
+  async process(){
+    if(!this.state.img||this.busy||!this.validSize())return;
+    clearTimeout(this.previewTimer);
+    this.invalidate();
+    const rev=this.revision, files=this.files, zh=this.lang==='zh';
+    const {width,height,fit,bgColor,format,quality}=this.state;
+    const batch=files.length>1;
+    this.busy=true;
+    this.processBtn.disabled=true;
+    this.processBtn.textContent=this.tr('tool.processing','Processing...');
+    let i=0;
     try {
-      const canvas = ImageEngine.resize(this.state.img, {
-        width: this.state.width,
-        height: this.state.height,
-        fit: this.state.fit,
-        background: this.state.bgColor,
+      if(batch&&!window.JSZip) await new Promise((ok,fail)=>{
+        const tag=document.createElement('script');
+        tag.src='/js/jszip-3.10.1.min.js'; tag.onload=ok;tag.onerror=fail;
+        document.head.appendChild(tag);
       });
-      const blob = await ImageEngine.compress(canvas, {
-        format: this.state.format,
-        quality: this.state.quality,
-      });
-      this.output = { canvas, blob };
-      const url = URL.createObjectURL(blob);
-      this.previewImg.src = url;
-      this.updatePreviewDisplay(canvas.width, canvas.height, "Output");
-      this.fileInfo.textContent = `Output: ${ImageEngine.formatBytes(blob.size)} \u2022 ${this.state.width}\u00d7${this.state.height}px \u2022 ${this.state.format.split("/")[1].toUpperCase()}`;
-      this.downloadBtn.disabled = false;
-      showToast(this.tr('tool.processed', 'Processed! Click Download to save.'), "success");
-    } catch (e) {
-      showToast(this.tr('tool.processFailed', 'Process failed: ') + e.message, "error");
-    } finally {
-      this.processBtn.disabled = false;
-      this.processBtn.textContent = this.tr('tool.apply', 'Apply Changes');
+      const zip=batch?new JSZip():null;
+      let first,bytes=0;
+      for(;i<files.length;i++){
+        if(rev!==this.revision)return;
+        this.fileInfo.textContent=(zh?'正在处理 ':'Processing ')+(i+1)+' / '+files.length;
+        const img=i?(await ImageEngine.loadFile(files[i])).img:this.state.img;
+        if(rev!==this.revision)return;
+        const canvas=ImageEngine.resize(img,{width,height,fit,background:bgColor});
+        const blob=await ImageEngine.compress(canvas,{format,quality});
+        canvas.width=canvas.height=0;
+        if(rev!==this.revision)return;
+        if(!blob||blob.type!==format)throw Error(zh?'请换用较小尺寸或其他格式。':'Try smaller dimensions or another format.');
+        bytes+=blob.size;
+        if(bytes>104857600)throw Error(zh?'输出超过 100 MB，请减少图片。':'Output exceeds 100 MB. Select fewer photos.');
+        if(!i)first=blob;
+        const name=files[i].name.replace(/\.[^.]+$/,'').replace(/[\\/]/g,'_');
+        if(batch)zip.file((i+1)+'_'+name+'_'+width+'x'+height+'.'+format.split('/')[1],blob);
+      }
+      const blob=batch?await zip.generateAsync({type:'blob'}):first;
+      if(rev!==this.revision)return;
+      const url=URL.createObjectURL(first);
+      this.output={blob,url,batch};
+      this.previewImg.src=url;
+      this.updatePreviewDisplay(width,height,'Output');
+      this.fileInfo.textContent=(batch?files.length+' → ZIP · ':'')+ImageEngine.formatBytes(blob.size)+' · '+width+'×'+height+' · '+format.split('/')[1].toUpperCase();
+      this.downloadBtn.disabled=false;
+      showToast(this.tr('tool.processed','Ready to download.'),'success');
+    }catch(e){
+      if(rev===this.revision)this.fileInfo.textContent=(files[i]?.name||'ZIP')+' · '+(e.message||(zh?'处理失败，请重试。':'Processing failed. Please retry.'));
+    }finally{
+      this.busy=false;
+      this.processBtn.disabled=!this.validSize();
+      this.processBtn.textContent=this.tr('tool.apply','Apply Changes');
     }
   }
 
@@ -321,11 +388,12 @@ class ToolPage {
     const ext = this.state.format.split("/")[1];
     const baseName = (this.state.file?.name || "image").replace(/\.[^.]+$/, "");
     const filename = `${baseName}_${this.state.width}x${this.state.height}.${ext}`;
-    ImageEngine.download(this.output.blob, filename);
+    ImageEngine.download(this.output.blob, this.output.batch?'catalog_'+this.state.width+'x'+this.state.height+'.zip':filename);
     showToast(this.tr('tool.downloaded', 'Downloaded!'), "success");
   }
 
   reset() {
+    this.invalidate();this.files=[];this.pick=(this.pick||0)+1;clearTimeout(this.previewTimer);
     this.state.img = null;
     this.state.file = null;
     this.output = null;
@@ -365,7 +433,7 @@ class ToolPage {
       const out = await ImageEngine.removeBackground(this.state.img, (p) => {
         this.bgRemoveBtn.textContent = `${this.tr('tool.processing', 'Processing')} ${Math.round(p * 100)}%`;
       });
-      this.state.img = out;
+      this.invalidate();this.state.img = out;
       this.previewImg.src = out.src;
       this.updatePreviewDisplay(out.width, out.height, "Background Removed");
       this.fileInfo.textContent = `Background removed \u2022 ${out.width}\u00d7${out.height}px`;
@@ -381,3 +449,5 @@ class ToolPage {
     }
   }
 }
+
+if(window.toolOptions)new ToolPage(window.toolOptions);

@@ -54,7 +54,14 @@
     ]
   }
   </script>
-</head>
+<style>
+ #replaceLink,.preset-btn,#editor select,#editor input:not([type=color]),#editor button{min-height:44px}
+ #editor :focus-visible{outline:3px solid #4338ca;outline-offset:3px}
+ #fileInfo{overflow-wrap:anywhere;color:#334155!important}
+ #editor .btn-primary,#downloadBtn:not(:disabled){background:#4338ca;color:white}
+ #dropzone:focus-within{outline:3px solid #4338ca}
+ #editor input:invalid{border-color:#b91c1c}
+ </style></head>
 <body>
 
 <header class="header">
@@ -324,7 +331,7 @@
 <script src="../js/main.js"></script>
 <script src="../js/i18n.js"></script>
 <script src="../js/image-engine.js"></script>
-<script src="../js/tool-page.js"></script>
+<script src="../js/tool-page.js?v=20261228b"></script>
 <script>
   const toolConfig = {
     presets: [{"label":"Square (1:1)","labelZh":"方形 (1:1)","w":1080,"h":1080,"fit":"contain"},{"label":"Portrait (4:5)","labelZh":"竖图 (4:5)","w":1080,"h":1350,"fit":"contain"},{"label":"Story (9:16)","labelZh":"故事 (9:16)","w":1080,"h":1920,"fit":"contain"},{"label":"Landscape","labelZh":"横图","w":1080,"h":566,"fit":"contain"},{"label":"Custom Size","labelZh":"自定义尺寸","w":1080,"h":1080,"fit":"contain"}],
@@ -338,7 +345,7 @@
   });
 </script>
 <script src="../js/counter-config.js"></script>
-<script src="../js/counter.js"></script>
+<script async src="../js/counter.js"></script>
 
 </body>
 </html>

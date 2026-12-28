@@ -54,7 +54,14 @@
     ]
   }
   </script>
-</head>
+<style>
+ #replaceLink,.preset-btn,#editor select,#editor input:not([type=color]),#editor button{min-height:44px}
+ #editor :focus-visible{outline:3px solid #4338ca;outline-offset:3px}
+ #fileInfo{overflow-wrap:anywhere;color:#334155!important}
+ #editor .btn-primary,#downloadBtn:not(:disabled){background:#4338ca;color:white}
+ #dropzone:focus-within{outline:3px solid #4338ca}
+ #editor input:invalid{border-color:#b91c1c}
+ </style></head>
 <body>
 
 <header class="header">
@@ -324,7 +331,7 @@
 <script src="../js/main.js"></script>
 <script src="../js/i18n.js"></script>
 <script src="../js/image-engine.js"></script>
-<script src="../js/tool-page.js"></script>
+<script src="../js/tool-page.js?v=20261228b"></script>
 <script>
   const toolConfig = {
     presets: [{"label":"Facebook Page","labelZh":"Facebook 主页","w":820,"h":312,"fit":"contain"},{"label":"Facebook Event","labelZh":"Facebook 活动","w":1920,"h":1005,"fit":"contain"},{"label":"Facebook Group","labelZh":"Facebook 群组","w":1640,"h":924,"fit":"contain"},{"label":"Personal Cover","labelZh":"个人封面","w":851,"h":315,"fit":"contain"},{"label":"Custom Size","labelZh":"自定义尺寸","w":820,"h":312,"fit":"contain"}],
@@ -338,7 +345,7 @@
   });
 </script>
 <script src="../js/counter-config.js"></script>
-<script src="../js/counter.js"></script>
+<script async src="../js/counter.js"></script>
 
 </body>
 </html>

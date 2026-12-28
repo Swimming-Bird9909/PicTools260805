@@ -44,12 +44,19 @@
       {
         "@type": "Question",
         "name": "Can I resize several files together?",
-        "acceptedAnswer": { "@type": "Answer", "text": "The free tool processes one photo at a time. Check one sample before repeating those settings on the rest." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Select up to 10 photos. The first is previewed. Apply the same dimensions to all, then download a ZIP." }
       }
     ]
   }
   </script>
-</head>
+<style>
+ #replaceLink,.preset-btn,#editor select,#editor input:not([type=color]),#editor button{min-height:44px}
+ #editor :focus-visible{outline:3px solid #4338ca;outline-offset:3px}
+ #fileInfo{overflow-wrap:anywhere;color:#334155!important}
+ #editor .btn-primary,#downloadBtn:not(:disabled){background:#4338ca;color:white}
+ #dropzone:focus-within{outline:3px solid #4338ca}
+ #editor input:invalid{border-color:#b91c1c}
+ </style></head>
 <body>
 
 <header class="header">
@@ -93,9 +100,9 @@
     <div class="app-card">
       <div class="dropzone" id="dropzone">
         <span class="dropzone-icon">📤</span>
-        <h3 id="uploadTitle" data-zh="将图片拖拽到此处">Drop your image here</h3>
-        <p id="uploadInstructions" data-zh="或点击选择文件 — 支持 JPG、PNG、WEBP，最大 20MB">or click to browse — JPG, PNG, WEBP up to 20MB</p>
-        <input type="file" id="fileInput" accept="image/*" aria-labelledby="uploadTitle" aria-describedby="uploadInstructions" />
+        <h3 id="uploadTitle" data-zh="拖入或选择商品图">Choose product photos</h3>
+        <p id="uploadInstructions" data-zh="点击或拖入 1 至 10 张图片，每张最多 20 MB。以首张预览，批量结果打包下载。">Choose 1–10 photos, up to 20 MB each. Preview the first, then download the batch as a ZIP.</p>
+        <input type="file" id="fileInput" multiple accept="image/*" aria-labelledby="uploadTitle" aria-describedby="uploadInstructions" />
       </div>
 
       <div class="editor" id="editor">
@@ -145,7 +152,7 @@
             <h4 data-zh="输出设置">Output Settings</h4>
             <div class="control-group">
               <label data-zh="格式">Format</label>
-              <select id="formatSelect">
+              <select id="formatSelect" aria-label="Format / 格式">
                 <option value="image/jpeg" data-zh="JPG（最小）">JPG (smallest)</option>
                 <option value="image/png" data-zh="PNG（无损）">PNG (lossless)</option>
                 <option value="image/webp" data-zh="WEBP（现代）">WEBP (modern)</option>
@@ -166,14 +173,14 @@
               
               <button class="btn btn-secondary" id="resetBtn" type="button" data-en="Upload New" data-zh="重新上传">Upload New</button>
             </div>
-            <p style="margin-top: 16px; font-size: 13px; color: var(--text-muted);" id="fileInfo"></p>
+            <p style="margin-top: 16px; font-size: 13px; color: var(--text-muted);" id="fileInfo" role="status"></p>
           </div>
         </div>
       </div>
     </div>
     <aside aria-labelledby="catalog-title" style="margin:20px auto 0;max-width:680px;padding:18px;background:#f1f5ff;color:#1e293b;border-radius:14px">
       <h2 id="catalog-title" style="font-size:19px" data-zh="需要统一整批商品图的尺寸？">Resizing a whole product catalog?</h2>
-      <p style="margin:8px 0 10px;font-size:15px;line-height:1.6" data-zh="本页免费处理单张图片。若需定制流程，可说明商品数量、目标尺寸和更新频率，无需发送图片或账号信息。">This free tool handles one photo at a time. For a custom workflow, tell us how many products you manage, your target dimensions and how often you update them. No files or login details needed.</p>
+      <p style="margin:8px 0 10px;font-size:15px;line-height:1.6" data-zh="每次免费处理最多 10 张。选择完整保留可居中补边，选择裁切会剪掉边缘。若需定制流程，可说明商品数量、目标尺寸和更新频率，无需发送图片或账号信息。">Resize up to 10 photos at once for free. Choose Contain to keep the entire product centered, or Cover to crop the edges. For a custom workflow, tell us how many products you manage, your target dimensions and how often you update them. No files or login details needed.</p>
       <a style="display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;color:#3730a3;font-weight:600" href="../contact.html#catalog" data-zh="咨询批量图片处理">Discuss a catalog workflow</a>
     </aside>
   </div>
@@ -227,7 +234,7 @@
       
       <div class="faq-item">
         <button class="faq-q" data-zh="一次可以处理多少张？">Can I resize several files together?</button>
-        <div class="faq-a"><p data-zh="当前每次处理一张。建议先用一张测试构图，确定尺寸后再处理其他图片。">The free tool processes one photo at a time. Check one sample before repeating those settings on the rest.</p></div>
+        <div class="faq-a"><p data-zh="一次最多选 10 张，首张用于预览。应用统一尺寸后下载压缩包。">Select up to 10 photos. The first is previewed. Apply the same dimensions to all, then download a ZIP.</p></div>
       </div>
     </div>
   </div>
@@ -314,10 +321,10 @@
   </div>
 </footer>
 
-<script src="../js/main.js"></script>
-<script src="../js/i18n.js"></script>
-<script src="../js/image-engine.js"></script>
-<script src="../js/tool-page.js"></script>
+<script defer src="../js/main.js"></script>
+<script defer src="../js/i18n.js"></script>
+<script defer src="../js/image-engine.js"></script>
+<script defer src="../js/tool-page.js?v=20261228b"></script>
 <script>
   const toolConfig = {
     presets: [{"label":"Amazon Main","labelZh":"亚马逊主图","w":2000,"h":2000,"fit":"contain"},{"label":"Amazon Gallery","labelZh":"亚马逊画廊图","w":1500,"h":1500,"fit":"contain"},{"label":"Amazon Thumbnail","labelZh":"亚马逊缩略图","w":500,"h":500,"fit":"contain"},{"label":"Custom Size","labelZh":"自定义尺寸","w":1000,"h":1000,"fit":"contain"}],
@@ -326,12 +333,10 @@
     defaultQuality: 0.9,
     showBackgroundRemover: false,
   };
-  document.addEventListener('DOMContentLoaded', () => {
-    new ToolPage(toolConfig);
-  });
+  window.toolOptions = toolConfig;
 </script>
-<script src="../js/counter-config.js"></script>
-<script src="../js/counter.js"></script>
+<script defer src="../js/counter-config.js"></script>
+<script defer src="../js/counter.js"></script>
 
 </body>
 </html>

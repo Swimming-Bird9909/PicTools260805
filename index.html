@@ -37,7 +37,12 @@
     ]
   }
   </script>
-</head>
+<style>.store-picks{display:flex;justify-content:center;flex-wrap:wrap;align-items:center;gap:8px;margin:22px auto 0}.store-picks a{display:inline-flex;align-items:center;padding:0 14px;min-height:44px;border:1px solid currentColor;border-radius:12px;font-weight:600;color:inherit}.store-picks a:hover{text-decoration:underline}.store-picks span{font-size:15px;margin-right:6px}@media(max-width:520px){.store-picks span{width:100%}.store-picks a{width:43%;justify-content:center}}
+:where(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #1764cb;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+:where(main,section,h2,form,[tabindex="-1"]):target{scroll-margin-top:6rem}
+@media(max-width:600px){input:not([type=checkbox],[type=radio],[type=range]),select,textarea{font-size:16px}button:not([hidden]):not([role=switch]),summary{min-height:44px}}
+@media(prefers-reduced-motion:reduce){html:focus-within,html{scroll-behavior:auto!important}*,*::before,*::after{transition-duration:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style></head>
 <body>
 
 <header class="header">
@@ -65,10 +70,9 @@
 
 <section class="hero">
   <div class="container">
-    <p class="hero-answer" data-zh="ImageFitly 是一个免费的在线图片工具，可以在浏览器中调整尺寸、压缩、转换格式并准备电商和社交媒体图片。常规处理在浏览器中完成；背景处理请先查看处理说明。">ImageFitly is a free online image toolkit for resizing, compressing and converting images in your browser. Routine processing runs locally; review the processing guide before background removal.</p>
     <div class="hero-badge">
       <span class="dot"></span>
-      <span data-zh="100% 免费 • 无需注册 • 浏览器内运行">100% Free • No Sign-up • Runs in Browser</span>
+      <span data-zh="常规调整在浏览器完成 · 无需注册">Local resizing · No account needed</span>
     </div>
     <h1 data-zh-html="调整尺寸、压缩，<br><span class=&quot;gradient&quot;>让图片更完美</span>">Resize, Compress &amp;<br><span class="gradient">Perfect Your Images</span></h1>
     <p class="hero-sub" data-zh="用 ImageFitly 免费统一商品图尺寸。四款电商工具每批最多 10 张，可补白保留主体，下载压缩包和文件名对照表。">ImageFitly resizes up to 10 product photos at a time for Shopify, Amazon, Etsy or eBay. Keep the full product in frame, download a ZIP and match each file to its original with a CSV.</p>
@@ -76,11 +80,7 @@
       <a href="#tools" class="btn btn-primary btn-lg" data-zh="浏览全部工具 →">Explore All Tools →</a>
       <a href="/contact.html#catalog" class="btn btn-secondary btn-lg" data-zh="获取批量报价">Request a catalog quote</a>
     </div>
-    <div class="hero-stats">
-      <div><span class="num">10+</span><span data-zh="免费工具">Free Tools</span></div>
-      <div><span class="num">Local</span><span data-zh="常规处理在浏览器中">Routine browser processing</span></div>
-      <div><span class="num">Clear</span><span data-zh="处理边界透明">Processing boundaries</span></div>
-      <div><span class="num">∞</span><span data-zh="永久免费">Free Forever</span></div>
+    <div class="store-picks"><span data-zh="按上架平台选择">Choose a marketplace</span><a href="tools/amazon-image-size-converter.html">Amazon</a><a href="tools/shopify-image-optimizer.html">Shopify</a><a href="tools/etsy-photo-resize.html">Etsy</a><a href="tools/ebay-image-compressor.html">eBay</a>
     </div>
   </div>
 </section>
